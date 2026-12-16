@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import {
@@ -24,8 +25,11 @@ import type {
   UserProfile,
 } from "@/lib/types";
 
-const DATA_DIR = path.join(process.cwd(), ".data");
+const DATA_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), "rri-data")
+  : path.join(process.cwd(), ".data");
 const STORE_PATH = path.join(DATA_DIR, "rri-store.json");
+let memoryFallbackStore: RRIStoreData | null = null;
 
 function createInitialStore(): RRIStoreData {
   const adminCfg = getBootstrapAdminConfig();
@@ -56,21 +60,36 @@ function createInitialStore(): RRIStoreData {
 }
 
 function ensureStoreFile(): RRIStoreData {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-  if (!fs.existsSync(STORE_PATH)) {
-    const initial = createInitialStore();
-    fs.writeFileSync(STORE_PATH, JSON.stringify(initial, null, 2), "utf8");
-    return initial;
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    if (!fs.existsSync(STORE_PATH)) {
+      const initial = createInitialStore();
+      fs.writeFileSync(STORE_PATH, JSON.stringify(initial, null, 2), "utf8");
+      memoryFallbackStore = initial;
+      return initial;
+    }
+    const raw = fs.readFileSync(STORE_PATH, "utf8");
+    const parsed = JSON.parse(raw) as RRIStoreData;
+    memoryFallbackStore = parsed;
+    return parsed;
+  } catch {
+    if (!memoryFallbackStore) {
+      memoryFallbackStore = createInitialStore();
+    }
+    return memoryFallbackStore;
   }
-  const raw = fs.readFileSync(STORE_PATH, "utf8");
-  return JSON.parse(raw) as RRIStoreData;
 }
 
 function saveStore(data: RRIStoreData): void {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-  const tmpPath = `${STORE_PATH}.tmp`;
-  fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), "utf8");
-  fs.renameSync(tmpPath, STORE_PATH);
+  memoryFallbackStore = data;
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    const tmpPath = `${STORE_PATH}.tmp`;
+    fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2), "utf8");
+    fs.renameSync(tmpPath, STORE_PATH);
+  } catch {
+    /* In read-only runtimes without writable disk, keep in-memory store */
+  }
 }
 
 export function readStore(): RRIStoreData {
