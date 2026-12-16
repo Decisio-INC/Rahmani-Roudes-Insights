@@ -48,6 +48,7 @@ const LOCKUP_TOKENS: Record<
   {
     mark: number;
     gap: string;
+    stackGap: string;
     title: string;
     sub: string;
   }
@@ -55,26 +56,30 @@ const LOCKUP_TOKENS: Record<
   lg: {
     mark: 44,
     gap: "gap-3.5",
-    title: "text-xl sm:text-[22px]",
-    sub: "text-[10px] tracking-[0.28em] mt-1.5",
+    stackGap: "gap-[5px]",
+    title: "text-[21px] sm:text-[22px] leading-[0.9]",
+    sub: "text-[9.5px] leading-none tracking-[0.28em]",
   },
   md: {
     mark: 40,
     gap: "gap-3",
-    title: "text-lg sm:text-[19px]",
-    sub: "text-[9.5px] tracking-[0.26em] mt-1",
+    stackGap: "gap-[4px]",
+    title: "text-[18px] sm:text-[19px] leading-[0.9]",
+    sub: "text-[8.5px] leading-none tracking-[0.26em]",
   },
   sm: {
-    mark: 30,
+    mark: 32,
     gap: "gap-2.5",
-    title: "text-[14px]",
-    sub: "text-[8px] tracking-[0.24em] mt-1",
+    stackGap: "gap-[3px]",
+    title: "text-[15px] leading-[0.9]",
+    sub: "text-[7.5px] leading-none tracking-[0.24em]",
   },
   xs: {
-    mark: 24,
+    mark: 26,
     gap: "gap-2",
-    title: "text-[11.5px]",
-    sub: "text-[7px] tracking-[0.22em] mt-0.5",
+    stackGap: "gap-[3px]",
+    title: "text-[12.5px] leading-[0.9]",
+    sub: "text-[6.5px] leading-none tracking-[0.22em]",
   },
 };
 
@@ -85,11 +90,11 @@ export function BrandLockup({ size = "lg", variant = "dark" }: BrandLockupProps)
   return (
     <span className={`inline-flex items-center ${token.gap}`}>
       <BrandMark size={token.mark} variant={variant} />
-      <span className="flex flex-col leading-none">
+      <span className={`flex flex-col justify-center -translate-y-[1px] ${token.stackGap}`}>
         <span className={`font-serif-rri font-bold tracking-tight ${token.title} ${titleColor}`}>
           Rahmani-Roudès
         </span>
-        <span className={`font-sans font-bold uppercase text-[#9E1B1B] ${token.sub}`}>
+        <span className={`font-sans font-bold uppercase text-[#9E1B1B] pl-[0.5px] ${token.sub}`}>
           INSIGHTS
         </span>
       </span>

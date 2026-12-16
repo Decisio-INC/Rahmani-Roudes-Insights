@@ -150,10 +150,14 @@ export function renderReportPdfHtml(
       gap: 11pt;
     }
     .brand-name {
-      font-size: 12pt;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3.5pt;
+      font-size: 13pt;
       font-weight: 700;
       color: #14253A;
-      line-height: 1.2;
+      line-height: 0.92;
       font-family: Georgia, "Times New Roman", serif;
     }
     .demo-pill {
@@ -361,7 +365,10 @@ export function renderReportPdfHtml(
           <rect x="0" y="40" width="44" height="4" fill="#9E1B1B" />
           <text x="22" y="27" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="19" letter-spacing="-1.2">RR</text>
         </svg>
-        <div class="brand-name">Rahmani-Roudès<br /><span style="font-family:Inter,Arial,sans-serif;font-size:8pt;color:#9E1B1B;letter-spacing:0.24em;text-transform:uppercase;">INSIGHTS</span></div>
+        <div class="brand-name">
+          <span>Rahmani-Roudès</span>
+          <span style="font-family:Inter,Arial,sans-serif;font-size:7pt;font-weight:700;line-height:1;color:#9E1B1B;letter-spacing:0.25em;text-transform:uppercase;">INSIGHTS</span>
+        </div>
       </div>
       <div class="demo-pill sans">${escapeHtml(badgeText)}</div>
     </div>
