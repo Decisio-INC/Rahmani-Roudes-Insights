@@ -588,6 +588,8 @@ export function upsertReport(input: {
   sampleAvailableNow?: boolean;
   fullAvailableNow?: boolean;
   customPdfFilename?: string | null;
+  customSections?: Report["customSections"];
+  aiGeneratedProvider?: string | null;
   coverTheme: string;
 }): Report {
   const store = readStore();
@@ -631,6 +633,8 @@ export function upsertReport(input: {
     sampleAvailableNow: Boolean(input.sampleAvailableNow),
     fullAvailableNow: Boolean(input.fullAvailableNow),
     customPdfFilename: input.customPdfFilename ?? null,
+    customSections: input.customSections ?? null,
+    aiGeneratedProvider: input.aiGeneratedProvider ?? null,
     coverTheme: input.coverTheme,
     publishedAt: input.status === "published" ? now.slice(0, 10) : null,
     updatedAt: now,
