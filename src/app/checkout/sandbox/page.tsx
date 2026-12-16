@@ -62,7 +62,7 @@ function SandboxCheckoutForm() {
   return (
     <div className="rri-wrap py-12 max-w-2xl">
       <div className="bg-[#EAE5DA] border-l-4 border-[#9E1B1B] p-4 mb-8 text-sm text-[#14253A]">
-        <strong>SANDBOX TEST CHECKOUT — NO REAL PAYMENT PROCESSED:</strong> Stripe secret keys are
+        <strong>SANDBOX TEST CHECKOUT (NO REAL PAYMENT PROCESSED):</strong> Stripe secret keys are
         not configured in <code>.env.local</code>. Completing this form tests the automated
         provisioning pipeline (account creation, entitlements, corporate seats, and sandbox invoice
         generation) without charging any card.
@@ -74,7 +74,7 @@ function SandboxCheckoutForm() {
         </p>
         <h1 className="font-serif-rri text-2xl font-bold text-[#14253A] mt-1 mb-4">
           {offer.id === "research_report" && report
-            ? `${offer.name} — ${report.title}`
+            ? `${offer.name}: ${report.title}`
             : offer.name}
         </h1>
 

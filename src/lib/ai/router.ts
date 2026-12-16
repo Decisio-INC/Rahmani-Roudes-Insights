@@ -84,7 +84,7 @@ function buildCompactPrompt(input: RouterTaskInput): string {
 Topic: ${input.topic}
 Collection: ${input.collectionTitle}
 Audience: ${input.targetAudience}
-Framework: RRI 5-stage (SCAN, ANALYZE, DECODE, ANTICIPATE, TRANSLATE).
+Framework: RRI 5-stage (Scan, Analyze, Decode, Anticipate, Translate).
 Return ONLY valid JSON matching this exact shape (concise executive prose, no markdown fences):
 {
   "title": "Concise authoritative monograph title",
@@ -354,7 +354,7 @@ export async function runFreeTierAgenticRouter(
       "No free-tier LLM API keys configured (GEMINI_API_KEY / GROQ_API_KEY). Generated a zero-token structural template draft ready for authoring.",
     draft: {
       title: input.topic,
-      subtitle: `Structural Intelligence Monograph — ${input.collectionTitle}`,
+      subtitle: `Structural Intelligence Monograph: ${input.collectionTitle}`,
       editorialPresentation: `Template Draft for "${input.topic}" prepared under the ${input.collectionTitle} pillar for ${input.targetAudience}. This structural blueprint applies the five-stage RRI Research Framework without inventing empirical claims.`,
       questionsAnswered: [
         `What structural bottlenecks govern ${input.topic} in large organizations?`,

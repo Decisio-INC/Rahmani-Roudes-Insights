@@ -94,7 +94,7 @@ export function LibraryExplorer({ reports, collections }: LibraryExplorerProps) 
               <option value="all">All 6 collections</option>
               {collections.map((c) => (
                 <option key={c.slug} value={c.slug}>
-                  {c.code} — {c.title}
+                  {c.title}
                 </option>
               ))}
             </select>

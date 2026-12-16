@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "About Jérôme M. Rahmani-Roudès & the Institute",
   description:
-    "Founder's letter and institutional mandate of Rahmani-Roudès INSIGHTS, independent strategic research on operating models, agentic governance, and executive foresight.",
+    "Founder's letter and institutional mandate of Rahmani-Roudès Insights, independent strategic research on operating models, agentic governance, and executive foresight.",
 };
 
 export default function AboutPage() {
@@ -51,7 +51,7 @@ export default function AboutPage() {
                 Founder &amp; Managing Editor
               </p>
               <p className="text-xs text-[#657B8D] mt-1">
-                Rahmani-Roudès INSIGHTS · Paris &amp; International
+                Rahmani-Roudès Insights · Paris &amp; International
               </p>
             </figcaption>
           </figure>
@@ -61,7 +61,7 @@ export default function AboutPage() {
               Editorial Independence
             </p>
             <p>
-              Every publication is financed exclusively by reader and institutional subscriptions—free
+              Every publication is financed exclusively by reader and institutional subscriptions, free
               from software-vendor sponsorships, paid placements, or advisory upsell agendas.
             </p>
           </div>
@@ -86,18 +86,18 @@ export default function AboutPage() {
           </p>
 
           <p>
-            I founded <strong className="text-[#14253A]">Rahmani-Roudès INSIGHTS</strong> to establish
+            I founded <strong className="text-[#14253A]">Rahmani-Roudès Insights</strong> to establish
             a third discipline: independent, board-grade organizational intelligence engineered for
             immediate strategic utility. Each monograph strips away industry rhetoric to isolate
-            structural cause and effect—diagnosing operating-model entropy, decision latency,
+            structural cause and effect: diagnosing operating-model entropy, decision latency,
             polycentric governance trade-offs, and asymmetric capability economics across
             24-to-60-month foresight horizons.
           </p>
 
           <p>
             Every publication follows our standardized five-stage{" "}
-            <strong className="text-[#14253A]">RRI Research Framework</strong> (SCAN · ANALYZE ·
-            DECODE · ANTICIPATE · TRANSLATE) and our uniform 11-section monograph architecture. We
+            <strong className="text-[#14253A]">RRI Research Framework</strong> (Scan, Analyze,
+            Decode, Anticipate, Translate) and our uniform 11-section monograph architecture. We
             never invent client statistics or mask hypotheses as settled empirical findings. Our sole
             mandate is to equip Chief Strategy Officers, Chief Operating Officers, CHROs, founders,
             and board directors with the structural foresight required to govern resilient,
@@ -110,16 +110,16 @@ export default function AboutPage() {
               <Image
                 src="/images/signature-jerome-rahmani-roudes.png"
                 alt="Handwritten signature of Jérôme M. Rahmani-Roudès"
-                width={260}
-                height={102}
-                className="h-16 w-auto block mix-blend-multiply contrast-150 brightness-110"
+                width={360}
+                height={140}
+                className="h-24 sm:h-28 w-auto block mix-blend-multiply contrast-150 brightness-110"
               />
             </div>
             <p className="font-serif-rri text-lg font-bold text-[#14253A] mt-3">
               Jérôme M. Rahmani-Roudès
             </p>
             <p className="text-xs uppercase tracking-[0.14em] text-[#657B8D] mt-0.5">
-              Founder &amp; Managing Editor · Rahmani-Roudès INSIGHTS
+              Founder &amp; Managing Editor · Rahmani-Roudès Insights
             </p>
           </div>
         </article>

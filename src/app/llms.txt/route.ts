@@ -11,10 +11,10 @@ export async function GET() {
 
   const lines = [
     `# ${BRAND.name}`,
-    `> ${BRAND.positioning} — ${BRAND.tagline}`,
+    `> ${BRAND.positioning} · ${BRAND.tagline}`,
     "",
     `Base URL: ${baseUrl}`,
-    `Methodology: ${BRAND.frameworkName} (SCAN, ANALYZE, DECODE, ANTICIPATE, TRANSLATE)`,
+    `Methodology: ${BRAND.frameworkName} (Scan, Analyze, Decode, Anticipate, Translate)`,
     "",
     "## Collections",
     ...collections.map((c) => `- ${c.title}: ${baseUrl}/collections/${c.slug}`),

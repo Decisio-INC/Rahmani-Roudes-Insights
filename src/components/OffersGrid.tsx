@@ -105,7 +105,7 @@ export function OffersGrid({ offers }: OffersGridProps) {
               {offer.exclusions.length > 0 && (
                 <ul className="space-y-1 text-[11px] text-[#657B8D] border-t border-[#EAE5DA] pt-2.5 mb-4">
                   {offer.exclusions.map((exc) => (
-                    <li key={exc}>— No {exc.toLowerCase()}</li>
+                    <li key={exc}>· No {exc.toLowerCase()}</li>
                   ))}
                 </ul>
               )}

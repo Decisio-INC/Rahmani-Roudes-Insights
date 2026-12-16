@@ -6,9 +6,9 @@ import { getEditorialPage } from "@/lib/db/store";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "RRI Research Framework — Methodology",
+  title: "RRI Research Framework · Methodology",
   description:
-    "Discover the five-stage RRI Research Framework (SCAN, ANALYZE, DECODE, ANTICIPATE, TRANSLATE) powering Rahmani-Roudès INSIGHTS.",
+    "Discover the five-stage RRI Research Framework (Scan, Analyze, Decode, Anticipate, Translate) powering Rahmani-Roudès Insights.",
 };
 
 export default function MethodologyPage() {
@@ -44,7 +44,7 @@ export default function MethodologyPage() {
                 STAGE {stage.code}
               </span>
               <h2 className="font-serif-rri text-2xl font-bold text-[#14253A] mt-1">
-                {stage.step} <span className="text-[#9E1B1B] font-normal">— {stage.verb}</span>
+                {stage.step} <span className="text-[#9E1B1B] font-normal">· {stage.verb}</span>
               </h2>
             </div>
             <p className="md:col-span-9 text-sm sm:text-base text-[#30343B] leading-relaxed">

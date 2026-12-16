@@ -223,9 +223,9 @@ export default function HomePage() {
               unverified commentary dilutes causal organizational signal with ephemeral noise.
             </p>
             <p className="text-sm text-[#30343B] leading-relaxed mb-6">
-              <strong>Rahmani-Roudès INSIGHTS</strong> resolves that asymmetry: disciplined,
+              <strong>Rahmani-Roudès Insights</strong> resolves that asymmetry: disciplined,
               prospective organizational intelligence distilled into repeatable 11-section PDF
-              monographs—available immediately at €79 per report or €299/year for full institutional
+              monographs, available immediately at €79 per report or €299/year for full institutional
               archive access.
             </p>
             <Link href="/membership" className="rri-btn-primary">
@@ -268,7 +268,7 @@ export default function HomePage() {
                 Built for Decision-Makers
               </h3>
               <p className="text-sm text-[#30343B] leading-relaxed">
-                Written explicitly for CEOs, CSOs, COOs, CHROs, and transformation architects—free
+                Written explicitly for CEOs, CSOs, COOs, CHROs, and transformation architects, free
                 from vendor hype, implementation upsells, or superficial trend lists.
               </p>
             </div>

@@ -75,13 +75,13 @@ export function renderReportPdfHtml(
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <title>${escapeHtml(report.title)} — ${BRAND.name}</title>
+  <title>${escapeHtml(report.title)} | ${BRAND.name}</title>
   <style>
     @page {
       size: A4;
       margin: 22mm 20mm 22mm 20mm;
       @top-left {
-        content: "Rahmani-Roudès INSIGHTS";
+        content: "Rahmani-Roudès Insights";
         font-family: Georgia, serif;
         font-size: 8.5pt;
         font-weight: 700;
@@ -389,7 +389,7 @@ export function renderReportPdfHtml(
       <div class="callout-title sans">Institutional Transparency &amp; Scope Notice</div>
       <p style="margin:0;font-size:9pt;">
         ${escapeHtml(report.aiGeneratedProvider ? `AI-Assisted Monograph Blueprint synthesized via ${report.aiGeneratedProvider}. ` : "")}
-        Formatted to the 11-section Rahmani-Roudès INSIGHTS editorial standard. Empirical corporate case studies require verified primary citation before commercial publication; conceptual diagrams illustrate structural relationships without fabricated statistics.
+        Formatted to the 11-section Rahmani-Roudès Insights editorial standard. Empirical corporate case studies require verified primary citation before commercial publication; conceptual diagrams illustrate structural relationships without fabricated statistics.
       </p>
     </div>
 
@@ -463,7 +463,7 @@ export function renderReportPdfHtml(
   <!-- 4. RESEARCH & EVIDENCE -->
   <section class="section">
     <div class="section-num sans">Section 04</div>
-    <h2>Research &amp; Evidence — RRI Research Framework</h2>
+    <h2>Research &amp; Evidence: RRI Research Framework</h2>
     <div class="framework-grid sans">
       ${RRI_FRAMEWORK_STAGES.map(
         (stage) => `<div class="framework-box">
@@ -489,7 +489,7 @@ export function renderReportPdfHtml(
               <circle cx="420" cy="90" r="10" fill="#9E1B1B"/>
               <text x="315" y="122" font-family="Inter,Arial" font-size="10" font-weight="bold" fill="#9E1B1B">Guarded Agentic Pod (Low Latency)</text>
             </svg>
-            <div class="figure-caption sans">Figure 1 (Conceptual Schema) — Structural relationship between governance design and decision velocity.</div>
+            <div class="figure-caption sans">Figure 1 (Conceptual Schema): Structural relationship between governance design and decision velocity.</div>
           </div>
           <div class="callout">
             <div class="callout-title sans">End of Free Sample Excerpt</div>
@@ -514,7 +514,7 @@ export function renderReportPdfHtml(
         <circle cx="420" cy="90" r="10" fill="#9E1B1B"/>
         <text x="340" y="122" font-family="Inter,Arial" font-size="10" font-weight="bold" fill="#9E1B1B">Guarded AI-Native Pod</text>
       </svg>
-      <div class="figure-caption sans">Figure 1 (Conceptual Schema) — Coordination latency vs operational autonomy across operating architectures.</div>
+      <div class="figure-caption sans">Figure 1 (Conceptual Schema): Coordination latency vs operational autonomy across operating architectures.</div>
     </div>
   </section>
 

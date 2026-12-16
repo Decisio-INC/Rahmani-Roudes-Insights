@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Six Research Collections",
   description:
-    "Explore the six core editorial domains of Rahmani-Roudès INSIGHTS: Organization Design, AI-Native Organizations, Future of Leadership, Strategic Foresight, Organizational Transformation, and Organization Intelligence.",
+    "Explore the six core editorial domains of Rahmani-Roudès Insights: Organization Design, AI-Native Organizations, Future of Leadership, Strategic Foresight, Organizational Transformation, and Organization Intelligence.",
 };
 
 export default function CollectionsPage() {

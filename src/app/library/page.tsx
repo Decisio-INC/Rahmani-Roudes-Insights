@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Research Library",
   description:
-    "Browse the Rahmani-Roudès INSIGHTS catalog across six collections: Organization Design, AI-Native Organizations, Future of Leadership, Strategic Foresight, Transformation, and Organization Intelligence.",
+    "Browse the Rahmani-Roudès Insights catalog across six collections: Organization Design, AI-Native Organizations, Future of Leadership, Strategic Foresight, Transformation, and Organization Intelligence.",
 };
 
 export default function LibraryPage() {
@@ -25,9 +25,9 @@ export default function LibraryPage() {
         </h1>
         <p className="text-base text-[#30343B] mt-3 leading-relaxed">
           Search and filter prospective monographs across six core domains of strategic
-          organizational intelligence—from bounded agentic operating models to polycentric governance.
-          Entries marked as Demo Template or In Preparation reflect our initial editorial catalog
-          transparently.
+          organizational intelligence, from bounded agentic operating models to polycentric
+          governance. Entries marked as Demo Template or In Preparation reflect our initial
+          editorial catalog transparently.
         </p>
       </div>
 

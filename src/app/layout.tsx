@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     apple: "/apple-icon.png",
   },
   title: {
-    default: `${BRAND.name} — ${BRAND.positioning}`,
+    default: `${BRAND.name} · ${BRAND.positioning}`,
     template: `%s | ${BRAND.name}`,
   },
   description:
@@ -57,13 +57,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: BRAND.name,
-    title: `${BRAND.name} — ${BRAND.positioning}`,
+    title: `${BRAND.name} · ${BRAND.positioning}`,
     description: BRAND.tagline,
     url: getSiteUrl(),
   },
   twitter: {
     card: "summary_large_image",
-    title: `${BRAND.name} — ${BRAND.positioning}`,
+    title: `${BRAND.name} · ${BRAND.positioning}`,
     description: BRAND.tagline,
   },
   robots: {

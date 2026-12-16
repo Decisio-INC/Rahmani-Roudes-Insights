@@ -109,7 +109,7 @@ export default function LoginPage() {
         </button>
 
         <p className="text-xs text-[#657B8D] text-center pt-2 border-t border-[#EAE5DA]">
-          New to Rahmani-Roudès INSIGHTS?{" "}
+          New to Rahmani-Roudès Insights?{" "}
           <Link href="/register" className="text-[#14253A] font-semibold underline">
             Create an account
           </Link>

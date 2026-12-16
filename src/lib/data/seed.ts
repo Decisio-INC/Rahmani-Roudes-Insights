@@ -1,7 +1,7 @@
 import type { Collection, EditorialPage, Offer, Report } from "@/lib/types";
 
 export const BRAND = {
-  name: "Rahmani-Roudès INSIGHTS",
+  name: "Rahmani-Roudès Insights",
   shortMark: "RR",
   positioning: "Independent Strategic Research & Organizational Intelligence",
   tagline: "Understand what is changing. Anticipate what comes next.",
@@ -14,35 +14,35 @@ export const BRAND = {
 export const RRI_FRAMEWORK_STAGES = [
   {
     code: "01",
-    step: "SCAN",
+    step: "Scan",
     verb: "Identify",
     description:
       "Isolate structural discontinuities, weak-signal sensing indicators, regulatory shifts, and asymmetric enterprise challengers across global markets.",
   },
   {
     code: "02",
-    step: "ANALYZE",
+    step: "Analyze",
     verb: "Understand",
     description:
       "Audit primary disclosures, span-of-coordination topologies, capital allocation mechanics, and empirical operating structures.",
   },
   {
     code: "03",
-    step: "DECODE",
+    step: "Decode",
     verb: "Interpret",
     description:
       "Expose latent governance incentives, operating-model entropy, decision latency bottlenecks, and second-order institutional dynamics.",
   },
   {
     code: "04",
-    step: "ANTICIPATE",
+    step: "Anticipate",
     verb: "Explore",
     description:
       "Stress-test prospective trajectories across 24-month and 60-month scenario horizons to pinpoint structural inflection points early.",
   },
   {
     code: "05",
-    step: "TRANSLATE",
+    step: "Translate",
     verb: "Apply",
     description:
       "Synthesize causal mechanics into board-grade blueprints, bounded delegation charters, and concrete structural capital reallocation choices.",
@@ -173,7 +173,7 @@ export const INITIAL_REPORTS: Report[] = [
     isDemo: true,
     isExecutiveOnly: false,
     editorialPresentation:
-      "Demo Catalog Entry — Structured using the 11-section RRI template. This monograph examines how enterprises transition from human-only workflows to hybrid human-agent operating systems without introducing decision latency, silent failure cascades, or fractured fiduciary accountability.",
+      "Demo Catalog Entry: Structured using the 11-section RRI template. This monograph examines how enterprises transition from human-only workflows to hybrid human-agent operating systems without introducing decision latency, silent failure cascades, or fractured fiduciary accountability.",
     questionsAnswered: [
       "How do decision rights shift when autonomous software agents execute multi-step operational workflows?",
       "Which governance checkpoints prevent silent error propagation across agentic teams?",
@@ -211,7 +211,7 @@ export const INITIAL_REPORTS: Report[] = [
     isDemo: true,
     isExecutiveOnly: false,
     editorialPresentation:
-      "Demo Catalog Entry — An analytical exploration of post-hierarchical structures, examining how mature enterprises preserve strategic alignment and capital discipline while flattening middle-management bottlenecks.",
+      "Demo Catalog Entry: An analytical exploration of post-hierarchical structures, examining how mature enterprises preserve strategic alignment and capital discipline while flattening middle-management bottlenecks.",
     questionsAnswered: [
       "Where do classical pyramid hierarchies break down under rapid market volatility?",
       "How do network and cellular organizations enforce accountability without rigid command chains?",
@@ -248,7 +248,7 @@ export const INITIAL_REPORTS: Report[] = [
     isDemo: true,
     isExecutiveOnly: false,
     editorialPresentation:
-      "Demo Catalog Entry — Examines the structural redefinition of management as routine coordination, status reporting, and analytical synthesis are increasingly absorbed by intelligent systems.",
+      "Demo Catalog Entry: Examines the structural redefinition of management as routine coordination, status reporting, and analytical synthesis are increasingly absorbed by intelligent systems.",
     questionsAnswered: [
       "Which managerial responsibilities remain irreducibly human in AI-augmented firms?",
       "How does manager-to-contributor ratio evolve in high-autonomy operating models?",
@@ -280,7 +280,7 @@ export const INITIAL_REPORTS: Report[] = [
     isDemo: true,
     isExecutiveOnly: false,
     editorialPresentation:
-      "Demo Catalog Entry — Investigates how organizations institutionalize strategic sensing, modular portfolio reallocation, and structural resilience when external assumptions expire rapidly.",
+      "Demo Catalog Entry: Investigates how organizations institutionalize strategic sensing, modular portfolio reallocation, and structural resilience when external assumptions expire rapidly.",
     questionsAnswered: [
       "How do adaptive firms connect weak-signal detection directly to resource reallocation?",
       "Why do annual planning cycles fail in turbulent industries, and what replaces them?",
@@ -312,7 +312,7 @@ export const INITIAL_REPORTS: Report[] = [
     isDemo: true,
     isExecutiveOnly: false,
     editorialPresentation:
-      "Demo Catalog Entry — A systematic reference on next-generation operating models connecting product topology, platform teams, financial governance, and decision velocity.",
+      "Demo Catalog Entry: A systematic reference on next-generation operating models connecting product topology, platform teams, financial governance, and decision velocity.",
     questionsAnswered: [
       "How do modern operating models bridge strategy formulation and day-to-day execution?",
       "What separates durable platform-and-stream models from superficial agile rebranding?",
@@ -344,7 +344,7 @@ export const INITIAL_REPORTS: Report[] = [
     isDemo: true,
     isExecutiveOnly: false,
     editorialPresentation:
-      "Demo Catalog Entry — Analyzes the structural anatomy of companies conceived from inception with AI as a core production layer rather than a bolted-on efficiency tool.",
+      "Demo Catalog Entry: Analyzes the structural anatomy of companies conceived from inception with AI as a core production layer rather than a bolted-on efficiency tool.",
     questionsAnswered: [
       "How do team sizes, skill mixes, and revenue-per-employee profiles differ in AI-native firms?",
       "Where does proprietary institutional moat reside when foundation models commoditize?",
@@ -376,7 +376,7 @@ export const INITIAL_REPORTS: Report[] = [
     isDemo: true,
     isExecutiveOnly: false,
     editorialPresentation:
-      "Demo Catalog Entry — Explores how senior leaders cultivate clarity, ethical judgment, and strategic coherence when information moves faster than formal executive committees.",
+      "Demo Catalog Entry: Explores how senior leaders cultivate clarity, ethical judgment, and strategic coherence when information moves faster than formal executive committees.",
     questionsAnswered: [
       "How do effective executives make high-stakes decisions under radical ambiguity?",
       "What governance mechanisms empower distributed leaders without fragmenting strategy?",
@@ -412,7 +412,7 @@ export const INITIAL_REPORTS: Report[] = [
     isDemo: true,
     isExecutiveOnly: true,
     editorialPresentation:
-      "Demo Executive Dossier — Cross-company structural benchmark synthesizing public organizational mechanics across global tech leaders and high-velocity startups.",
+      "Demo Executive Dossier: Cross-company structural benchmark synthesizing public organizational mechanics across global tech leaders and high-velocity startups.",
     questionsAnswered: [
       "How do leading technology firms organize engineering, product, and central research?",
       "Which startup structural practices break down past 500 or 5,000 employees?",
@@ -444,7 +444,7 @@ export const INITIAL_REPORTS: Report[] = [
     isDemo: true,
     isExecutiveOnly: false,
     editorialPresentation:
-      "Demo Catalog Entry — Examines long-horizon shifts in knowledge work, skill half-lives, asynchronous coordination, and internal talent allocation.",
+      "Demo Catalog Entry: Examines long-horizon shifts in knowledge work, skill half-lives, asynchronous coordination, and internal talent allocation.",
     questionsAnswered: [
       "How are roles evolving from static job descriptions to modular capability portfolios?",
       "What coordination models outperform synchronous meeting-heavy cultures?",
@@ -476,7 +476,7 @@ export const INITIAL_REPORTS: Report[] = [
     isDemo: true,
     isExecutiveOnly: false,
     editorialPresentation:
-      "Demo Catalog Entry — Analyzes how multi-division corporations execute deep structural transformation without paralyzing core revenue engines.",
+      "Demo Catalog Entry: Analyzes how multi-division corporations execute deep structural transformation without paralyzing core revenue engines.",
     questionsAnswered: [
       "Why do large-scale reorganizations often regenerate the bureaucracies they aimed to eliminate?",
       "How should parent corporations govern semi-autonomous spin-outs and ecosystem ventures?",
@@ -601,7 +601,7 @@ export const INITIAL_EDITORIAL_PAGES: EditorialPage[] = [
     slug: "about",
     title: "About Jérôme M. Rahmani-Roudès & the Institute",
     subtitle: "Independent Strategic Research & Organizational Intelligence",
-    bodyMarkdown: `Founded by Jérôme M. Rahmani-Roudès, Rahmani-Roudès INSIGHTS is an independent strategic research institution dedicated to decoding how operating models, polycentric governance, executive leadership systems, and AI-native work architectures are evolving worldwide.
+    bodyMarkdown: `Founded by Jérôme M. Rahmani-Roudès, Rahmani-Roudès Insights is an independent strategic research institution dedicated to decoding how operating models, polycentric governance, executive leadership systems, and AI-native work architectures are evolving worldwide.
 
 Our monographs are engineered for Chief Strategy Officers, Chief Operating Officers, CHROs, founders, transformation architects, and board directors who require causal structural intelligence and prospective foresight rather than superficial trend summaries or protracted consulting retainers.`,
     updatedAt: "2026-12-16T00:00:00.000Z",
@@ -610,7 +610,7 @@ Our monographs are engineered for Chief Strategy Officers, Chief Operating Offic
     slug: "methodology",
     title: "RRI Research Framework",
     subtitle: "A five-stage prospective methodology built for structural clarity and strategic foresight.",
-    bodyMarkdown: `Every study produced under Rahmani-Roudès INSIGHTS follows our proprietary five-stage **RRI Research Framework**: **SCAN · ANALYZE · DECODE · ANTICIPATE · TRANSLATE**.
+    bodyMarkdown: `Every study produced under Rahmani-Roudès Insights follows our proprietary five-stage **RRI Research Framework**: **Scan · Analyze · Decode · Anticipate · Translate**.
 
 Rather than summarizing surface news, the framework isolates causal organizational mechanics, diagnoses operating-model entropy, compares structural trade-offs across institutions, and formulates verifiable decision architectures.`,
     updatedAt: "2026-12-16T00:00:00.000Z",
