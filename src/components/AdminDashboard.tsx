@@ -42,10 +42,11 @@ interface AdminDashboardProps {
     freeSampleRequests: FreeSampleRequest[];
     editorialPages: EditorialPage[];
     recentEvents: AnalyticsEvent[];
+    llmProviders?: { id: string; name: string; configured: boolean; model: string }[];
   };
 }
 
-type AdminTab = "overview" | "reports" | "offers" | "orders" | "pages";
+type AdminTab = "overview" | "reports" | "ai_studio" | "offers" | "orders" | "pages";
 
 export function AdminDashboard({ initialData }: AdminDashboardProps) {
   const [tab, setTab] = useState<AdminTab>("overview");
@@ -55,6 +56,16 @@ export function AdminDashboard({ initialData }: AdminDashboardProps) {
   const [subscriptions, setSubscriptions] = useState(initialData.subscriptions);
   const [pages, setPages] = useState(initialData.editorialPages);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+
+  // AI Research Studio state
+  const [aiTopic, setAiTopic] = useState("");
+  const [aiCollection, setAiCollection] = useState(
+    initialData.collections[0]?.slug || "ai-native-organizations"
+  );
+  const [aiAudience, setAiAudience] = useState("Chief Strategy Officers & COOs");
+  const [aiPublish, setAiPublish] = useState(true);
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiResultInfo, setAiResultInfo] = useState<string | null>(null);
 
   // Report editor state
   const [editingSlug, setEditingSlug] = useState<string>(initialData.reports[0]?.slug || "");
@@ -255,6 +266,7 @@ export function AdminDashboard({ initialData }: AdminDashboardProps) {
             [
               ["overview", "Analytics & KPIs"],
               ["reports", "Reports & PDFs"],
+              ["ai_studio", "AI Research Studio"],
               ["offers", "Offers & Pricing"],
               ["orders", "Orders, Licenses & Users"],
               ["pages", "Editorial Pages"],
@@ -705,6 +717,158 @@ export function AdminDashboard({ initialData }: AdminDashboardProps) {
                 </tbody>
               </table>
             </div>
+          </section>
+        </div>
+      )}
+
+      {tab === "ai_studio" && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <section className="lg:col-span-5 border border-[#DCD6CA] bg-[#F8F6F1] p-6 space-y-4">
+            <h2 className="font-serif-rri text-xl font-bold text-[#14253A]">
+              Free-Tier Agentic Router Cascade
+            </h2>
+            <p className="text-xs text-[#30343B] leading-relaxed">
+              Automatically prioritizes token-efficient free tiers and falls back on rate limits
+              (429) or missing credentials: <strong>9Router</strong> →{" "}
+              <strong>Google AI Studio</strong> → <strong>Groq Cloud</strong> →{" "}
+              <strong>Mistral</strong> → <strong>OpenRouter</strong> →{" "}
+              <strong>Zero-Token Template</strong>.
+            </p>
+            <ul className="space-y-2 text-xs">
+              {(initialData.llmProviders || []).map((p) => (
+                <li
+                  key={p.id}
+                  className="bg-white border border-[#DCD6CA] p-3 flex items-center justify-between gap-2"
+                >
+                  <div>
+                    <p className="font-semibold text-[#14253A]">{p.name}</p>
+                    <p className="text-[11px] text-[#657B8D]">{p.model}</p>
+                  </div>
+                  <span
+                    className={`text-[10px] font-bold uppercase px-2 py-0.5 ${
+                      p.configured
+                        ? "bg-[#14253A] text-white"
+                        : "bg-[#EAE5DA] text-[#657B8D]"
+                    }`}
+                  >
+                    {p.configured ? "Connected" : "Env Not Set"}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="lg:col-span-7 border border-[#DCD6CA] bg-white p-6 space-y-4">
+            <h2 className="font-serif-rri text-xl font-bold text-[#14253A]">
+              Generate New Monograph PDF
+            </h2>
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                setAiLoading(true);
+                setAiResultInfo(null);
+                setStatusMessage(null);
+                try {
+                  const res = await fetch("/api/admin/generate-report", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      topic: aiTopic,
+                      collectionSlug: aiCollection,
+                      targetAudience: aiAudience,
+                      publishImmediately: aiPublish,
+                    }),
+                  });
+                  const data = (await res.json()) as {
+                    error?: string;
+                    report?: Report;
+                    routerResult?: {
+                      provider: string;
+                      model: string;
+                      tokenUsage: { totalTokens: number };
+                      notice: string;
+                    };
+                  };
+                  if (!res.ok || !data.report) {
+                    setStatusMessage(data.error || "Generation failed.");
+                  } else {
+                    setReports((prev) => [data.report!, ...prev]);
+                    setAiTopic("");
+                    setAiResultInfo(
+                      `Created "${data.report.title}" via ${data.routerResult?.provider} (${data.routerResult?.model}) · Tokens used: ${data.routerResult?.tokenUsage.totalTokens}. ${data.routerResult?.notice}`
+                    );
+                    setStatusMessage(`New monograph "${data.report.title}" added to catalog.`);
+                  }
+                } finally {
+                  setAiLoading(false);
+                }
+              }}
+              className="space-y-4"
+            >
+              <div>
+                <label htmlFor="ai-topic" className="block text-xs font-bold uppercase text-[#14253A] mb-1">
+                  Research Topic / Monograph Title
+                </label>
+                <input
+                  id="ai-topic"
+                  required
+                  value={aiTopic}
+                  onChange={(e) => setAiTopic(e.target.value)}
+                  placeholder="e.g. Multi-Agent Governance in Regulated Financial Firms"
+                  className="rri-input"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="ai-col" className="block text-xs font-bold uppercase text-[#14253A] mb-1">
+                    Collection
+                  </label>
+                  <select
+                    id="ai-col"
+                    value={aiCollection}
+                    onChange={(e) => setAiCollection(e.target.value)}
+                    className="rri-input"
+                  >
+                    {initialData.collections.map((c) => (
+                      <option key={c.slug} value={c.slug}>
+                        {c.code} — {c.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="ai-aud" className="block text-xs font-bold uppercase text-[#14253A] mb-1">
+                    Target Audience
+                  </label>
+                  <input
+                    id="ai-aud"
+                    value={aiAudience}
+                    onChange={(e) => setAiAudience(e.target.value)}
+                    className="rri-input"
+                  />
+                </div>
+              </div>
+
+              <label className="flex items-center gap-2 text-sm cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={aiPublish}
+                  onChange={(e) => setAiPublish(e.target.checked)}
+                />
+                <span>Publish immediately to catalog with downloadable PDF</span>
+              </label>
+
+              <button type="submit" disabled={aiLoading} className="rri-btn-crimson">
+                {aiLoading ? "Synthesizing monograph..." : "Generate Monograph via Free-Tier Router"}
+              </button>
+
+              {aiResultInfo && (
+                <p role="status" className="text-xs bg-[#F6F4EE] border border-[#DCD6CA] p-3 text-[#14253A]">
+                  {aiResultInfo}
+                </p>
+              )}
+            </form>
           </section>
         </div>
       )}

@@ -56,18 +56,21 @@ export default function HomePage() {
       />
 
       {/* 1. Editorial Hero */}
-      <section className="rri-wrap py-12 sm:py-16 lg:py-20">
+      <section className="rri-wrap py-14 sm:py-20">
         <div className="rri-hero-grid">
           <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9E1B1B] mb-4">
-              {BRAND.positioning}
-            </p>
-            <h1 className="font-serif-rri text-3xl sm:text-5xl font-bold text-[#14253A] leading-[1.12] tracking-tight mb-5">
+            <div className="flex items-center gap-3 mb-5">
+              <span className="inline-block w-8 h-[2px] bg-[#9E1B1B]" aria-hidden="true" />
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#9E1B1B]">
+                {BRAND.positioning}
+              </p>
+            </div>
+            <h1 className="font-serif-rri text-3xl sm:text-5xl font-bold text-[#14253A] leading-[1.1] tracking-tight mb-6">
               {BRAND.tagline}
             </h1>
             <p className="text-base sm:text-lg text-[#30343B] leading-relaxed max-w-xl mb-8">
               Rahmani-Roudès Insights is an independent research institution producing analytical
-              intelligence on organizational design, AI-native operating models, leadership
+              monographs on organizational design, AI-native operating models, leadership
               architecture, and corporate transformation.
             </p>
             <div className="flex flex-wrap items-center gap-3">
@@ -214,9 +217,9 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-5 gap-3">
+          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 min-w-0">
             {RRI_FRAMEWORK_STAGES.map((stage) => (
-              <div key={stage.code} className="bg-white border border-[#DCD6CA] p-4">
+              <div key={stage.code} className="bg-white border border-[#DCD6CA] p-4 min-w-0">
                 <p className="text-[11px] font-bold tracking-[0.14em] text-[#657B8D]">
                   {stage.code}
                 </p>

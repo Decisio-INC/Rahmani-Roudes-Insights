@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getAdminMetrics, readStore } from "@/lib/db/store";
+import { getConfiguredProviders } from "@/lib/ai/router";
 import { AdminDashboard } from "@/components/AdminDashboard";
 
 export const dynamic = "force-dynamic";
@@ -39,6 +40,7 @@ export default async function AdminPage() {
     freeSampleRequests: store.freeSampleRequests.slice(0, 50),
     editorialPages: store.editorialPages,
     recentEvents: store.analyticsEvents.slice(0, 40),
+    llmProviders: getConfiguredProviders(),
   };
 
   return (

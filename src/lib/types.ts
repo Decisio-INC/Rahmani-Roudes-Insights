@@ -42,6 +42,14 @@ export interface Report {
   sampleAvailableNow: boolean;
   fullAvailableNow: boolean;
   customPdfFilename?: string | null;
+  customSections?: {
+    contextSignals?: string;
+    emergingModels?: string;
+    strategicImplications?: string;
+    scenariosForesight?: string;
+    recommendations?: string[];
+  } | null;
+  aiGeneratedProvider?: string | null;
   coverTheme: string;
   publishedAt: string | null;
   updatedAt: string;

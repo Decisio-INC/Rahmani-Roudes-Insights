@@ -1,23 +1,19 @@
 import Link from "next/link";
 import { BRAND, INITIAL_COLLECTIONS } from "@/lib/data/seed";
+import { BrandMark } from "@/components/BrandMark";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[#14253A] bg-[#F6F4EE] text-[#30343B] mt-20">
-      <div className="rri-wrap py-14 grid grid-cols-1 md:grid-cols-12 gap-10">
+    <footer className="border-t-2 border-[#14253A] bg-[#F8F6F1] text-[#30343B] mt-20">
+      <div className="rri-wrap py-16 grid grid-cols-1 md:grid-cols-12 gap-10">
         <div className="md:col-span-4 space-y-4">
-          <div className="flex items-center gap-3">
-            <span
-              aria-hidden="true"
-              className="w-9 h-9 bg-[#14253A] text-white flex items-center justify-center font-serif-rri font-bold text-sm"
-            >
-              RR
-            </span>
+          <div className="flex items-center gap-3.5">
+            <BrandMark size={40} variant="dark" />
             <div>
-              <p className="font-serif-rri text-sm font-bold tracking-[0.12em] uppercase text-[#14253A]">
+              <p className="font-serif-rri text-base font-bold text-[#14253A]">
                 Rahmani-Roudès Insights
               </p>
-              <p className="text-xs text-[#657B8D]">{BRAND.positioning}</p>
+              <p className="text-xs text-[#657B8D] mt-0.5">{BRAND.positioning}</p>
             </div>
           </div>
           <p className="text-sm leading-relaxed text-[#30343B]">
