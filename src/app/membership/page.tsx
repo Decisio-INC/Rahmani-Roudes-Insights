@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Membership & Offers",
   description:
-    "Compare the five standardized offers of Rahmani-Roudès Insights: Free Research, Research Reports (€79), Individual Membership (€299/yr), Corporate Membership (€1,490/yr), and Executive Intelligence (€3,900/yr).",
+    "Compare the five standardized offers of Rahmani-Roudès INSIGHTS: Free Research, Research Reports (€79), Individual Membership (€299/yr), Corporate Membership (€1,490/yr), and Executive Intelligence (€3,900/yr).",
 };
 
 export default function MembershipPage() {
@@ -17,15 +17,15 @@ export default function MembershipPage() {
     <div className="rri-wrap py-12">
       <div className="max-w-3xl mb-10">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9E1B1B]">
-          Service as Software
+          Institutional Licensing &amp; Access
         </p>
         <h1 className="font-serif-rri text-3xl sm:text-4xl font-bold text-[#14253A] mt-2">
           Commercial Offers &amp; Licensing
         </h1>
         <p className="text-base text-[#30343B] mt-3 leading-relaxed">
-          All offers are standardized, self-serve, and automated—from Stripe Checkout and VAT
-          invoicing to corporate seat provisioning. No consulting engagements, bespoke reports, or
-          sales calls are included or required.
+          Standardized institutional intelligence delivered with zero sales friction—from instant
+          Stripe Checkout and automated VAT invoicing to self-serve corporate seat provisioning. No
+          bespoke consulting retainers, custom scoping calls, or manual delivery bottlenecks.
         </p>
       </div>
 

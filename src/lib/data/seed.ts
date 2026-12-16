@@ -1,7 +1,7 @@
 import type { Collection, EditorialPage, Offer, Report } from "@/lib/types";
 
 export const BRAND = {
-  name: "Rahmani-Roudès Insights",
+  name: "Rahmani-Roudès INSIGHTS",
   shortMark: "RR",
   positioning: "Independent Strategic Research & Organizational Intelligence",
   tagline: "Understand what is changing. Anticipate what comes next.",
@@ -17,35 +17,35 @@ export const RRI_FRAMEWORK_STAGES = [
     step: "SCAN",
     verb: "Identify",
     description:
-      "Identify structural trends, weak signals, regulatory shifts, and emerging organizational actors across technology and global enterprises.",
+      "Isolate structural discontinuities, weak-signal sensing indicators, regulatory shifts, and asymmetric enterprise challengers across global markets.",
   },
   {
     code: "02",
     step: "ANALYZE",
     verb: "Understand",
     description:
-      "Examine primary disclosures, operating structures, empirical studies, and comparative company practices with analytical rigor.",
+      "Audit primary disclosures, span-of-coordination topologies, capital allocation mechanics, and empirical operating structures.",
   },
   {
     code: "03",
     step: "DECODE",
     verb: "Interpret",
     description:
-      "Uncover underlying governance mechanisms, incentive architectures, and second-order organizational implications.",
+      "Expose latent governance incentives, operating-model entropy, decision latency bottlenecks, and second-order institutional dynamics.",
   },
   {
     code: "04",
     step: "ANTICIPATE",
     verb: "Explore",
     description:
-      "Construct structured strategic hypotheses and multi-horizon scenarios for executive decision-making.",
+      "Stress-test prospective trajectories across 24-month and 60-month scenario horizons to pinpoint structural inflection points early.",
   },
   {
     code: "05",
     step: "TRANSLATE",
     verb: "Apply",
     description:
-      "Distill findings into concrete design choices, operating model blueprints, and actionable governance recommendations.",
+      "Synthesize causal mechanics into board-grade blueprints, bounded delegation charters, and concrete structural capital reallocation choices.",
   },
 ] as const;
 
@@ -55,7 +55,7 @@ export const INITIAL_COLLECTIONS: Collection[] = [
     code: "01",
     title: "Organization Design",
     summary:
-      "Post-hierarchical structures, adaptive operating models, network organizations, and structural blueprints for complex enterprises.",
+      "Post-hierarchical topologies, polycentric governance, span-of-coordination mechanics, and adaptive operating blueprints for complex enterprises.",
     colorHex: "#14253A",
     topics: [
       "Future of Organization",
@@ -75,7 +75,7 @@ export const INITIAL_COLLECTIONS: Collection[] = [
     code: "02",
     title: "AI-Native Organizations",
     summary:
-      "Agentic workflows, human-AI collaboration architectures, autonomous operating loops, and the transformation of knowledge work.",
+      "Bounded agentic delegation, human-AI interface contracts, autonomous execution loops, and asymmetric capability economics.",
     colorHex: "#6E1F2A",
     topics: [
       "The Agentic Organization",
@@ -94,7 +94,7 @@ export const INITIAL_COLLECTIONS: Collection[] = [
     code: "03",
     title: "Future of Leadership",
     summary:
-      "Distributed authority, modern executive decision-making, and leadership paradigms tailored to AI-native and adaptive systems.",
+      "Executive sense-making under systemic volatility, distributed decision rights, and governance stewardship in AI-augmented enterprises.",
     colorHex: "#30343B",
     topics: [
       "The Future of Management",
@@ -111,7 +111,7 @@ export const INITIAL_COLLECTIONS: Collection[] = [
     code: "04",
     title: "Strategic Foresight",
     summary:
-      "Megatrends, weak-signal detection, scenario planning, and emerging trajectories shaping the future of business and work.",
+      "Weak-signal sensing architectures, structural megatrends, capital velocity, and multi-horizon strategic scenario stress-testing.",
     colorHex: "#1D3B36",
     topics: [
       "Emerging Business Trends",
@@ -129,7 +129,7 @@ export const INITIAL_COLLECTIONS: Collection[] = [
     code: "05",
     title: "Organizational Transformation",
     summary:
-      "Enterprise-scale reinvention, change architectures, business agility, and disciplined structural adaptation.",
+      "Enterprise-scale structural reinvention, overcoming operating-model entropy, sequencing mandates, and institutional adaptation.",
     colorHex: "#657B8D",
     topics: [
       "Enterprise Transformation",
@@ -147,7 +147,7 @@ export const INITIAL_COLLECTIONS: Collection[] = [
     code: "06",
     title: "Organization Intelligence",
     summary:
-      "Comparative structural intelligence across major technology firms, high-growth startups, and global organizational benchmarks.",
+      "Comparative structural intelligence across major technology firms, scale-up operating topologies, and global institutional benchmarks.",
     colorHex: "#5C4326",
     topics: [
       "GAFAM Organizational Models",
@@ -167,13 +167,13 @@ export const INITIAL_REPORTS: Report[] = [
     id: "rri-01",
     slug: "the-agentic-organization",
     title: "The Agentic Organization",
-    subtitle: "Designing Decision Loops, Governance & Accountability When AI Agents Execute Core Work",
+    subtitle: "Bounded Agentic Delegation, Decision Latency & Accountability in Autonomous Operating Models",
     collectionSlug: "ai-native-organizations",
     status: "published",
     isDemo: true,
     isExecutiveOnly: false,
     editorialPresentation:
-      "Demo Catalog Entry — Structured using the 11-section RRI template. This report examines how enterprises transition from human-only workflows to hybrid human-agent operating systems without eroding accountability, risk control, or institutional coherence.",
+      "Demo Catalog Entry — Structured using the 11-section RRI template. This monograph examines how enterprises transition from human-only workflows to hybrid human-agent operating systems without introducing decision latency, silent failure cascades, or fractured fiduciary accountability.",
     questionsAnswered: [
       "How do decision rights shift when autonomous software agents execute multi-step operational workflows?",
       "Which governance checkpoints prevent silent error propagation across agentic teams?",
@@ -599,22 +599,20 @@ export const INITIAL_OFFERS: Offer[] = [
 export const INITIAL_EDITORIAL_PAGES: EditorialPage[] = [
   {
     slug: "about",
-    title: "About Rahmani-Roudès Insights",
+    title: "About Jérôme M. Rahmani-Roudès & the Institute",
     subtitle: "Independent Strategic Research & Organizational Intelligence",
-    bodyMarkdown: `Rahmani-Roudès Insights is an independent strategic research institution dedicated to understanding how organizations, operating models, leadership systems, and AI-native work architectures are evolving worldwide.
+    bodyMarkdown: `Founded by Jérôme M. Rahmani-Roudès, Rahmani-Roudès INSIGHTS is an independent strategic research institution dedicated to decoding how operating models, polycentric governance, executive leadership systems, and AI-native work architectures are evolving worldwide.
 
-We operate strictly as a **Service as Software** editorial research platform: **Research once. Package intelligently. Sell continuously.**
-
-Our publications are designed for Chief Strategy Officers, Chief Operating Officers, CHROs, founders, transformation leaders, and institutional researchers who require rigorous structural intelligence rather than generic commentary or bespoke consulting engagements.`,
+Our monographs are engineered for Chief Strategy Officers, Chief Operating Officers, CHROs, founders, transformation architects, and board directors who require causal structural intelligence and prospective foresight rather than superficial trend summaries or protracted consulting retainers.`,
     updatedAt: "2026-12-16T00:00:00.000Z",
   },
   {
     slug: "methodology",
     title: "RRI Research Framework",
-    subtitle: "A five-stage analytical methodology built for structural clarity and strategic foresight.",
-    bodyMarkdown: `Every study produced under Rahmani-Roudès Insights follows our proprietary five-stage **RRI Research Framework**: **SCAN · ANALYZE · DECODE · ANTICIPATE · TRANSLATE**.
+    subtitle: "A five-stage prospective methodology built for structural clarity and strategic foresight.",
+    bodyMarkdown: `Every study produced under Rahmani-Roudès INSIGHTS follows our proprietary five-stage **RRI Research Framework**: **SCAN · ANALYZE · DECODE · ANTICIPATE · TRANSLATE**.
 
-Rather than summarizing surface news, the framework isolates causal organizational mechanics, compares structural trade-offs across institutions, and formulates verifiable decision frameworks.`,
+Rather than summarizing surface news, the framework isolates causal organizational mechanics, diagnoses operating-model entropy, compares structural trade-offs across institutions, and formulates verifiable decision architectures.`,
     updatedAt: "2026-12-16T00:00:00.000Z",
   },
 ];

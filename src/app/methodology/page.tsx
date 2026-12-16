@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "RRI Research Framework — Methodology",
   description:
-    "Discover the five-stage RRI Research Framework (SCAN, ANALYZE, DECODE, ANTICIPATE, TRANSLATE) powering Rahmani-Roudès Insights.",
+    "Discover the five-stage RRI Research Framework (SCAN, ANALYZE, DECODE, ANTICIPATE, TRANSLATE) powering Rahmani-Roudès INSIGHTS.",
 };
 
 export default function MethodologyPage() {
@@ -37,7 +37,7 @@ export default function MethodologyPage() {
         {RRI_FRAMEWORK_STAGES.map((stage) => (
           <div
             key={stage.code}
-            className="border border-[#DCD6CA] bg-white p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-center"
+            className="border border-[#DCD6CA] bg-white p-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-center rri-editorial-card"
           >
             <div className="md:col-span-3">
               <span className="text-xs font-bold tracking-[0.16em] text-[#657B8D]">

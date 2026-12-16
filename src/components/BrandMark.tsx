@@ -6,7 +6,6 @@ interface BrandMarkProps {
 export function BrandMark({ size = 44, variant = "dark" }: BrandMarkProps) {
   const bg = variant === "dark" ? "#14253A" : "#FFFFFF";
   const fg = variant === "dark" ? "#FFFFFF" : "#14253A";
-  const innerBorder = variant === "dark" ? "rgba(234, 229, 218, 0.28)" : "rgba(20, 37, 58, 0.22)";
   const accent = "#9E1B1B";
 
   return (
@@ -18,45 +17,82 @@ export function BrandMark({ size = 44, variant = "dark" }: BrandMarkProps) {
       aria-hidden="true"
       className="shrink-0 block"
     >
-      {/* Outer architectural square */}
-      <rect x="0.5" y="0.5" width="43" height="43" fill={bg} stroke={innerBorder} />
-      <rect x="3" y="3" width="38" height="38" stroke={innerBorder} strokeWidth="0.75" />
-
-      {/* Central shared geometric spine */}
-      <line x1="22" y1="9" x2="22" y2="35" stroke={fg} strokeWidth="2.2" />
-
-      {/* Left reversed geometric R (mirrored horizontally against central spine) */}
-      <path
-        d="M22 10.5 H14.5 C11.4 10.5 9.5 12.4 9.5 15.2 C9.5 18 11.4 19.9 14.5 19.9 H22"
-        stroke={fg}
-        strokeWidth="2.1"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
-      <path
-        d="M17.2 19.9 L9.8 33.5"
-        stroke={fg}
-        strokeWidth="2.1"
-        strokeLinecap="square"
-      />
-
-      {/* Right forward geometric R (interlocked on shared central spine) */}
-      <path
-        d="M22 10.5 H29.5 C32.6 10.5 34.5 12.4 34.5 15.2 C34.5 18 32.6 19.9 29.5 19.9 H22"
-        stroke={fg}
-        strokeWidth="2.1"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
-      <path
-        d="M26.8 19.9 L34.2 33.5"
-        stroke={fg}
-        strokeWidth="2.1"
-        strokeLinecap="square"
-      />
-
-      {/* Subtle crimson architectural keystone at base of spine */}
-      <rect x="20.5" y="31.5" width="3" height="3" fill={accent} />
+      {/* Clean solid editorial square with zero inner white border */}
+      <rect x="0" y="0" width="44" height="44" fill={bg} />
+      {/* Subtle crimson editorial spine accent along the bottom edge */}
+      <rect x="0" y="40" width="44" height="4" fill={accent} />
+      {/* Crisp high-contrast Didone/editorial serif RR monogram */}
+      <text
+        x="22"
+        y="27"
+        textAnchor="middle"
+        fill={fg}
+        fontFamily="var(--font-rri-display), Georgia, 'Times New Roman', serif"
+        fontWeight="700"
+        fontSize="19"
+        letterSpacing="-1.2"
+      >
+        RR
+      </text>
     </svg>
+  );
+}
+
+interface BrandLockupProps {
+  size?: "lg" | "md" | "sm" | "xs";
+  variant?: "dark" | "light";
+}
+
+const LOCKUP_TOKENS: Record<
+  NonNullable<BrandLockupProps["size"]>,
+  {
+    mark: number;
+    gap: string;
+    title: string;
+    sub: string;
+  }
+> = {
+  lg: {
+    mark: 44,
+    gap: "gap-3.5",
+    title: "text-xl sm:text-[22px]",
+    sub: "text-[10px] tracking-[0.28em] mt-1.5",
+  },
+  md: {
+    mark: 40,
+    gap: "gap-3",
+    title: "text-lg sm:text-[19px]",
+    sub: "text-[9.5px] tracking-[0.26em] mt-1",
+  },
+  sm: {
+    mark: 30,
+    gap: "gap-2.5",
+    title: "text-[14px]",
+    sub: "text-[8px] tracking-[0.24em] mt-1",
+  },
+  xs: {
+    mark: 24,
+    gap: "gap-2",
+    title: "text-[11.5px]",
+    sub: "text-[7px] tracking-[0.22em] mt-0.5",
+  },
+};
+
+export function BrandLockup({ size = "lg", variant = "dark" }: BrandLockupProps) {
+  const token = LOCKUP_TOKENS[size];
+  const titleColor = variant === "dark" ? "text-[#14253A]" : "text-white";
+
+  return (
+    <span className={`inline-flex items-center ${token.gap}`}>
+      <BrandMark size={token.mark} variant={variant} />
+      <span className="flex flex-col leading-none">
+        <span className={`font-serif-rri font-bold tracking-tight ${token.title} ${titleColor}`}>
+          Rahmani-Roudès
+        </span>
+        <span className={`font-sans font-bold uppercase text-[#9E1B1B] ${token.sub}`}>
+          INSIGHTS
+        </span>
+      </span>
+    </span>
   );
 }

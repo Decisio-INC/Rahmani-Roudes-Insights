@@ -10,11 +10,11 @@ export const LEGAL_DOCS: LegalDoc[] = [
     slug: "terms",
     title: "Terms and Conditions of Sale & Use",
     summary:
-      "Governing international access, single-report purchases, and annual memberships operated from France by Rahmani-Roudès Insights.",
+      "Governing international access, single-report purchases, and annual memberships operated from France by Rahmani-Roudès INSIGHTS.",
     sections: [
       {
         heading: "1. Publisher & Scope",
-        body: "Rahmani-Roudès Insights is a digital strategic research publishing platform operated from France. These Terms govern all free sample requests, single PDF report purchases, and annual Individual, Corporate, and Executive Intelligence subscriptions.",
+        body: "Rahmani-Roudès INSIGHTS is a digital strategic research publishing platform operated from France. These Terms govern all free sample requests, single PDF report purchases, and annual Individual, Corporate, and Executive Intelligence subscriptions.",
       },
       {
         heading: "2. Standardized Digital Deliverables",
@@ -42,7 +42,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
       },
       {
         heading: "2. Payment Security",
-        body: "All payment card processing is delegated directly to Stripe. Rahmani-Roudès Insights never stores full card numbers or CVC codes.",
+        body: "All payment card processing is delegated directly to Stripe. Rahmani-Roudès INSIGHTS never stores full card numbers or CVC codes.",
       },
       {
         heading: "3. Analytics & Retention",
@@ -114,7 +114,7 @@ export const LEGAL_DOCS: LegalDoc[] = [
     sections: [
       {
         heading: "1. Publisher Information",
-        body: "Platform: Rahmani-Roudès Insights (Independent Strategic Research & Organizational Intelligence). Before commercial launch, update this notice with your registered French legal entity name, SIRET/RCS number, registered office address, publication director, and contact email.",
+        body: "Platform: Rahmani-Roudès INSIGHTS (Independent Strategic Research & Organizational Intelligence). Before commercial launch, update this notice with your registered French legal entity name, SIRET/RCS number, registered office address, publication director, and contact email.",
       },
       {
         heading: "2. Infrastructure & Hosting",

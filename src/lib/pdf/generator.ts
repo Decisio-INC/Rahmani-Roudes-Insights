@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { BRAND, RRI_FRAMEWORK_STAGES } from "@/lib/data/seed";
+import { RRI_FRAMEWORK_STAGES } from "@/lib/data/seed";
 import { renderReportPdfHtml } from "@/lib/pdf/template";
 import type { Collection, Report } from "@/lib/types";
 
@@ -67,12 +67,9 @@ function buildFallbackPdfBuffer(
   let page1 = "";
   // Top accent band (#14253A)
   page1 += "0.078 0.145 0.227 rg 0 806 595 36 re f\n";
-  // Architectural ЯR vector box at top-left
+  // Architectural solid RR crest at top-left (zero inner white border)
   page1 += "0.078 0.145 0.227 rg 54 734 34 34 re f\n";
-  page1 += "1 1 1 RG 1.4 w 71 741 m 71 761 l S\n";
-  page1 += "1 1 1 RG 1.4 w 71 761 m 61 761 l 61 752 l 71 752 l S 66 752 m 60 741 l S\n";
-  page1 += "1 1 1 RG 1.4 w 71 761 m 81 761 l 81 752 l 71 752 l S 76 752 m 82 741 l S\n";
-  page1 += "0.62 0.106 0.106 rg 69.5 739 3 3 re f\n";
+  page1 += "0.62 0.106 0.106 rg 54 734 34 3.5 re f\n";
   // Hairline header rule
   page1 += "0.078 0.145 0.227 RG 0.8 w 54 720 m 541 720 l S\n";
   // Crimson divider under title block
@@ -84,8 +81,9 @@ function buildFallbackPdfBuffer(
   page1 += "0.078 0.145 0.227 RG 0.8 w 54 90 m 541 90 l S\n";
 
   page1 += "BT\n";
+  page1 += "1 1 1 rg /F2 13 Tf 1 0 0 1 61 747 Tm (RR) Tj\n";
   page1 += "0.078 0.145 0.227 rg /F2 13 Tf 1 0 0 1 98 754 Tm (Rahmani-Roudes) Tj\n";
-  page1 += "0.62 0.106 0.106 rg /F2 9 Tf 1 0 0 1 98 740 Tm (Insights) Tj\n";
+  page1 += "0.62 0.106 0.106 rg /F2 8.5 Tf 1 0 0 1 98 740 Tm (INSIGHTS) Tj\n";
   page1 += "0.396 0.482 0.553 rg /F1 8 Tf 1 0 0 1 360 748 Tm (" +
     (variant === "sample" ? "FREE SAMPLE EXCERPT · DEMO" : "INSTITUTIONAL EDITION") +
     ") Tj\n";
@@ -102,17 +100,17 @@ function buildFallbackPdfBuffer(
     y1 -= 17;
   }
   page1 += "0.078 0.145 0.227 rg /F2 9 Tf 1 0 0 1 68 286 Tm (INSTITUTIONAL SCOPE & TRANSPARENCY NOTICE) Tj\n";
-  page1 += "0.188 0.204 0.231 rg /F1 9.5 Tf 1 0 0 1 68 266 Tm (Formatted to the 11-section Rahmani-Roudes Insights monograph standard.) Tj\n";
+  page1 += "0.188 0.204 0.231 rg /F1 9.5 Tf 1 0 0 1 68 266 Tm (Formatted to the 11-section Rahmani-Roudes INSIGHTS monograph standard.) Tj\n";
   page1 += "0.188 0.204 0.231 rg /F1 9.5 Tf 1 0 0 1 68 250 Tm (No fabricated company statistics or invented case study claims are presented.) Tj\n";
   page1 += `0.396 0.482 0.553 rg /F1 8.5 Tf 1 0 0 1 68 228 Tm (Format: ${toAsciiSafe(report.format)}) Tj\n`;
-  page1 += `0.396 0.482 0.553 rg /F1 8 Tf 1 0 0 1 54 70 Tm (Rahmani-Roudes Insights - ${toAsciiSafe(BRAND.tagline)}) Tj\n`;
+  page1 += "0.396 0.482 0.553 rg /F1 8 Tf 1 0 0 1 54 70 Tm (Rahmani-Roudes INSIGHTS - Published by Jerome M. Rahmani-Roudes) Tj\n";
   page1 += "ET\n";
 
   // Page 2: Executive Summary & Strategic Questions + RRI Framework
   let page2 = "0.078 0.145 0.227 RG 0.8 w 54 790 m 541 790 l S\n";
   page2 += "0.62 0.106 0.106 rg 54 755 487 1.5 re f\n";
   page2 += "BT\n";
-  page2 += "0.396 0.482 0.553 rg /F1 8 Tf 1 0 0 1 54 800 Tm (Rahmani-Roudes Insights) Tj\n";
+  page2 += "0.396 0.482 0.553 rg /F1 8 Tf 1 0 0 1 54 800 Tm (Rahmani-Roudes INSIGHTS) Tj\n";
   page2 += "0.078 0.145 0.227 rg /F2 15 Tf 1 0 0 1 54 764 Tm (02. Executive Summary & Strategic Questions) Tj\n";
   let y2 = 732;
   for (const line of wrapLines(report.editorialPresentation, 84)) {
@@ -140,13 +138,13 @@ function buildFallbackPdfBuffer(
     }
     y2 -= 4;
   }
-  page2 += "0.396 0.482 0.553 rg /F1 8 Tf 1 0 0 1 54 48 Tm (Page 2 - Rahmani-Roudes Insights) Tj\nET\n";
+  page2 += "0.396 0.482 0.553 rg /F1 8 Tf 1 0 0 1 54 48 Tm (Page 2 - Rahmani-Roudes INSIGHTS) Tj\nET\n";
 
   // Page 3: Key Takeaways & Recommendations
   let page3 = "0.078 0.145 0.227 RG 0.8 w 54 790 m 541 790 l S\n";
   page3 += "0.62 0.106 0.106 rg 54 755 487 1.5 re f\n";
   page3 += "BT\n";
-  page3 += "0.396 0.482 0.553 rg /F1 8 Tf 1 0 0 1 54 800 Tm (Rahmani-Roudes Insights) Tj\n";
+  page3 += "0.396 0.482 0.553 rg /F1 8 Tf 1 0 0 1 54 800 Tm (Rahmani-Roudes INSIGHTS) Tj\n";
   page3 += "0.078 0.145 0.227 rg /F2 15 Tf 1 0 0 1 54 764 Tm (03. Key Takeaways & Governance Recommendations) Tj\n";
   let y3 = 732;
   for (const k of report.keyTakeaways) {
@@ -175,7 +173,7 @@ function buildFallbackPdfBuffer(
     }
     y3 -= 4;
   }
-  page3 += "0.396 0.482 0.553 rg /F1 8 Tf 1 0 0 1 54 48 Tm (Page 3 - Rahmani-Roudes Insights) Tj\nET\n";
+  page3 += "0.396 0.482 0.553 rg /F1 8 Tf 1 0 0 1 54 48 Tm (Page 3 - Rahmani-Roudes INSIGHTS) Tj\nET\n";
 
   const objects: string[] = [
     "1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n",

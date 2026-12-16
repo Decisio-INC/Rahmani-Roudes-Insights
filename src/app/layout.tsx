@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Libre_Baskerville } from "next/font/google";
+import { Inter, Playfair_Display, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { BRAND } from "@/lib/data/seed";
 import { getSiteUrl } from "@/lib/env";
@@ -13,22 +13,37 @@ const inter = Inter({
   display: "swap",
 });
 
-const libreBaskerville = Libre_Baskerville({
+const playfairDisplay = Playfair_Display({
+  variable: "--font-rri-display",
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const sourceSerif = Source_Serif_4({
   variable: "--font-rri-serif",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "600", "700"],
   style: ["normal", "italic"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "64x64" },
+    ],
+    apple: "/apple-icon.png",
+  },
   title: {
     default: `${BRAND.name} — ${BRAND.positioning}`,
     template: `%s | ${BRAND.name}`,
   },
   description:
-    "Independent strategic research & organizational intelligence. Authoritative PDF reports on future of organizations, AI-native companies, leadership, and corporate operating models.",
+    "Independent strategic research & organizational intelligence. Authoritative PDF monographs on organizational design, AI-native operating models, leadership, and corporate transformation.",
   keywords: [
     "Future of Organizations",
     "Organizational Design Research",
@@ -63,7 +78,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${libreBaskerville.variable}`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${playfairDisplay.variable} ${sourceSerif.variable}`}
+    >
       <body className="min-h-dvh flex flex-col bg-white text-[#30343B] antialiased">
         <a href="#main-content" className="skip-link">
           Skip to main content

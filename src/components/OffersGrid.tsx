@@ -51,7 +51,7 @@ export function OffersGrid({ offers }: OffersGridProps) {
         {offers.map((offer) => (
           <article
             key={offer.id}
-            className={`flex flex-col justify-between p-5 bg-white ${
+            className={`flex flex-col justify-between p-5 bg-white rri-editorial-card ${
               offer.highlighted
                 ? "border-2 border-[#14253A]"
                 : "border border-[#DCD6CA]"

@@ -5,6 +5,8 @@
   --rri-ivory: #EAE5DA;
   --rri-ivory-soft: #F6F4EE;
   --rri-slate: #657B8D;
+  --rri-footer-bg: #EAEEF2;
+  --rri-footer-ink: #475868;
   --rri-white: #FFFFFF;
   --rri-charcoal: #30343B;
   --rri-crimson: #9E1B1B;
@@ -22,13 +24,18 @@
     background-color: var(--rri-white);
     color: var(--rri-charcoal);
     font-family: var(--font-rri-sans), system-ui, -apple-system, sans-serif;
-    line-height: 1.6;
+    line-height: 1.65;
     margin: 0;
   }
 
   h1, h2, h3, h4, .font-serif-rri {
-    font-family: var(--font-rri-serif), Georgia, "Times New Roman", serif;
+    font-family: var(--font-rri-display), var(--font-rri-serif), Georgia, "Times New Roman", serif;
     color: var(--rri-navy);
+    letter-spacing: -0.015em;
+  }
+
+  .font-editorial-body {
+    font-family: var(--font-rri-serif), Georgia, "Times New Roman", serif;
   }
 
   :where(a:any-link, button, input, select, textarea, summary):focus-visible {
@@ -55,7 +62,7 @@
   inset-block-start: 1rem;
 }
 
-/* Editorial container & grids (HBR / print-inspired) */
+/* Editorial container & grids */
 .rri-wrap {
   width: 100%;
   max-width: 1280px;
@@ -75,7 +82,7 @@
   align-items: center;
   justify-content: center;
   min-block-size: 44px;
-  padding: 0.65rem 1.35rem;
+  padding: 0.65rem 1.4rem;
   background: var(--rri-navy);
   color: var(--rri-white);
   border: 1px solid var(--rri-navy);
@@ -96,7 +103,7 @@
   align-items: center;
   justify-content: center;
   min-block-size: 44px;
-  padding: 0.65rem 1.35rem;
+  padding: 0.65rem 1.4rem;
   background: var(--rri-crimson);
   color: var(--rri-white);
   border: 1px solid var(--rri-crimson);
@@ -117,7 +124,7 @@
   align-items: center;
   justify-content: center;
   min-block-size: 44px;
-  padding: 0.65rem 1.35rem;
+  padding: 0.65rem 1.4rem;
   background: var(--rri-white);
   color: var(--rri-navy);
   border: 1px solid var(--rri-navy);
@@ -133,7 +140,7 @@
   background: var(--rri-ivory-soft);
 }
 
-/* Native <dialog> modal scroll lock per modern-web-guidance */
+/* Native <dialog> modal scroll lock */
 dialog.rri-dialog:modal {
   margin: auto;
   padding: 0;
@@ -153,7 +160,7 @@ dialog.rri-dialog::backdrop {
   overscroll-behavior: contain;
 }
 
-/* Form field validation only after interaction (:user-invalid) */
+/* Form field validation only after interaction */
 .rri-input {
   width: 100%;
   font: inherit;
@@ -191,5 +198,56 @@ dialog.rri-dialog::backdrop {
   .rri-hero-grid {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: 3.5rem;
+  }
+}
+
+/* Kinetic architectural SVG hover choreography & card relief (opt-in when motion is allowed) */
+.rri-svg-layer {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rri-svg-layer {
+    transition:
+      transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 320ms ease;
+  }
+
+  .group:hover .rri-svg-layer-1,
+  .group:focus-visible .rri-svg-layer-1 {
+    transform: translate3d(-5px, -4px, 0) scale(1.04) rotate(-1.5deg);
+    opacity: 0.9;
+  }
+
+  .group:hover .rri-svg-layer-2,
+  .group:focus-visible .rri-svg-layer-2 {
+    transform: translate3d(5px, -7px, 0) scale(1.07) rotate(2deg);
+    opacity: 0.95;
+  }
+
+  .group:hover .rri-svg-layer-3,
+  .group:focus-visible .rri-svg-layer-3 {
+    transform: translate3d(7px, -2px, 0) scale(1.1);
+    opacity: 1;
+  }
+
+  .group:hover .rri-svg-layer-4,
+  .group:focus-visible .rri-svg-layer-4 {
+    transform: translate3d(-3px, 4px, 0) scale(1.12);
+    opacity: 1;
+  }
+
+  .rri-editorial-card {
+    transition:
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms ease;
+  }
+
+  .rri-editorial-card:hover {
+    transform: translate3d(0, -4px, 0);
+    box-shadow: 0 20px 42px rgba(20, 37, 58, 0.1);
+    border-color: var(--rri-navy);
   }
 }

@@ -1,32 +1,29 @@
 import Link from "next/link";
 import { BRAND, INITIAL_COLLECTIONS } from "@/lib/data/seed";
-import { BrandMark } from "@/components/BrandMark";
+import { BrandLockup } from "@/components/BrandMark";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t-2 border-[#14253A] bg-[#F8F6F1] text-[#30343B] mt-20">
+    <footer className="border-t-2 border-[#475868] bg-[#EAEEF2] text-[#354350] mt-20">
       <div className="rri-wrap py-16 grid grid-cols-1 md:grid-cols-12 gap-10">
         <div className="md:col-span-4 space-y-4">
-          <div className="flex items-center gap-3.5">
-            <BrandMark size={40} variant="dark" />
-            <div>
-              <p className="font-serif-rri text-base font-bold text-[#14253A]">
-                Rahmani-Roudès Insights
-              </p>
-              <p className="text-xs text-[#657B8D] mt-0.5">{BRAND.positioning}</p>
-            </div>
+          <div className="space-y-2.5">
+            <Link href="/" className="inline-flex items-center no-underline">
+              <BrandLockup size="md" variant="dark" />
+            </Link>
+            <p className="text-xs text-[#546677]">{BRAND.positioning}</p>
           </div>
-          <p className="text-sm leading-relaxed text-[#30343B]">
-            {BRAND.tagline} Independent research publications structured for executives, strategy
+          <p className="text-sm leading-relaxed text-[#354350]">
+            {BRAND.tagline} Independent research monographs structured for executives, strategy
             teams, and organizational architects.
           </p>
-          <p className="text-xs text-[#657B8D]">
+          <p className="text-xs text-[#546677]">
             Operated from France · International Digital Research Institute
           </p>
         </div>
 
         <div className="md:col-span-4">
-          <h2 className="text-xs font-sans font-bold uppercase tracking-[0.14em] text-[#14253A] mb-4">
+          <h2 className="text-xs font-sans font-bold uppercase tracking-[0.14em] text-[#475868] mb-4">
             Research Collections
           </h2>
           <ul className="space-y-2 text-sm">
@@ -34,7 +31,7 @@ export function SiteFooter() {
               <li key={col.slug}>
                 <Link
                   href={`/collections/${col.slug}`}
-                  className="text-[#30343B] hover:text-[#9E1B1B] no-underline"
+                  className="text-[#354350] hover:text-[#9E1B1B] no-underline"
                 >
                   {col.code} — {col.title}
                 </Link>
@@ -44,32 +41,32 @@ export function SiteFooter() {
         </div>
 
         <div className="md:col-span-2">
-          <h2 className="text-xs font-sans font-bold uppercase tracking-[0.14em] text-[#14253A] mb-4">
+          <h2 className="text-xs font-sans font-bold uppercase tracking-[0.14em] text-[#475868] mb-4">
             Platform
           </h2>
           <ul className="space-y-2 text-sm">
             <li>
-              <Link href="/library" className="hover:text-[#9E1B1B]">
+              <Link href="/library" className="text-[#354350] hover:text-[#9E1B1B]">
                 Research Library
               </Link>
             </li>
             <li>
-              <Link href="/membership" className="hover:text-[#9E1B1B]">
+              <Link href="/membership" className="text-[#354350] hover:text-[#9E1B1B]">
                 Offers &amp; Pricing
               </Link>
             </li>
             <li>
-              <Link href="/methodology" className="hover:text-[#9E1B1B]">
+              <Link href="/methodology" className="text-[#354350] hover:text-[#9E1B1B]">
                 RRI Framework
               </Link>
             </li>
             <li>
-              <Link href="/about" className="hover:text-[#9E1B1B]">
+              <Link href="/about" className="text-[#354350] hover:text-[#9E1B1B]">
                 About the Institute
               </Link>
             </li>
             <li>
-              <Link href="/account" className="hover:text-[#9E1B1B]">
+              <Link href="/account" className="text-[#354350] hover:text-[#9E1B1B]">
                 Customer Account
               </Link>
             </li>
@@ -77,37 +74,37 @@ export function SiteFooter() {
         </div>
 
         <div className="md:col-span-2">
-          <h2 className="text-xs font-sans font-bold uppercase tracking-[0.14em] text-[#14253A] mb-4">
+          <h2 className="text-xs font-sans font-bold uppercase tracking-[0.14em] text-[#475868] mb-4">
             Legal &amp; Governance
           </h2>
           <ul className="space-y-2 text-sm">
             <li>
-              <Link href="/legal/terms" className="hover:text-[#9E1B1B]">
+              <Link href="/legal/terms" className="text-[#354350] hover:text-[#9E1B1B]">
                 Terms &amp; Conditions
               </Link>
             </li>
             <li>
-              <Link href="/legal/privacy" className="hover:text-[#9E1B1B]">
+              <Link href="/legal/privacy" className="text-[#354350] hover:text-[#9E1B1B]">
                 Privacy Policy
               </Link>
             </li>
             <li>
-              <Link href="/legal/cookies" className="hover:text-[#9E1B1B]">
+              <Link href="/legal/cookies" className="text-[#354350] hover:text-[#9E1B1B]">
                 Cookie Policy
               </Link>
             </li>
             <li>
-              <Link href="/legal/refund" className="hover:text-[#9E1B1B]">
+              <Link href="/legal/refund" className="text-[#354350] hover:text-[#9E1B1B]">
                 Refund Policy
               </Link>
             </li>
             <li>
-              <Link href="/legal/license" className="hover:text-[#9E1B1B]">
+              <Link href="/legal/license" className="text-[#354350] hover:text-[#9E1B1B]">
                 License Terms
               </Link>
             </li>
             <li>
-              <Link href="/legal/notice" className="hover:text-[#9E1B1B]">
+              <Link href="/legal/notice" className="text-[#354350] hover:text-[#9E1B1B]">
                 Legal Notice
               </Link>
             </li>
@@ -115,10 +112,11 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-[#DCD6CA]">
-        <div className="rri-wrap py-4 flex flex-wrap items-center justify-between gap-4 text-xs text-[#657B8D]">
-          <span>© 2026 Rahmani-Roudès Insights. All rights reserved.</span>
-          <span>Research once. Package intelligently. Sell continuously.</span>
+      <div className="border-t border-[#CFD7DF]">
+        <div className="rri-wrap py-4 flex flex-wrap items-center justify-between gap-4 text-xs text-[#546677]">
+          <span>© 2026 Rahmani-Roudès INSIGHTS. All rights reserved.</span>
+          <span className="font-medium text-[#354350]">Published by Jérôme M. Rahmani-Roudès</span>
+          <span>{BRAND.tagline}</span>
         </div>
       </div>
     </footer>

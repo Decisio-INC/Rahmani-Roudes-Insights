@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/auth/session";
 import { isStripeConfigured, isSupabaseConfigured } from "@/lib/env";
-import { BrandMark } from "@/components/BrandMark";
+import { BrandLockup } from "@/components/BrandMark";
 
 export async function SiteHeader() {
   const user = await getCurrentUser();
@@ -25,16 +25,8 @@ export async function SiteHeader() {
       </div>
 
       <div className="rri-wrap py-5 flex flex-wrap items-center justify-between gap-5">
-        <Link href="/" className="flex items-center gap-3.5 no-underline group">
-          <BrandMark size={46} variant="dark" />
-          <span className="flex flex-col leading-none">
-            <span className="font-serif-rri text-lg sm:text-xl font-bold tracking-tight text-[#14253A]">
-              Rahmani-Roudès
-            </span>
-            <span className="text-[11px] font-semibold tracking-[0.26em] text-[#9E1B1B] mt-1">
-              Insights
-            </span>
-          </span>
+        <Link href="/" className="flex items-center no-underline group">
+          <BrandLockup size="lg" variant="dark" />
         </Link>
 
         <nav

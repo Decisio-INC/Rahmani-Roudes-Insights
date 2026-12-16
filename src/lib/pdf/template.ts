@@ -81,7 +81,7 @@ export function renderReportPdfHtml(
       size: A4;
       margin: 22mm 20mm 22mm 20mm;
       @top-left {
-        content: "Rahmani-Roudès Insights";
+        content: "Rahmani-Roudès INSIGHTS";
         font-family: Georgia, serif;
         font-size: 8.5pt;
         font-weight: 700;
@@ -357,15 +357,11 @@ export function renderReportPdfHtml(
     <div class="cover-top">
       <div class="brand-lockup">
         <svg width="38" height="38" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-          <rect x="0.5" y="0.5" width="43" height="43" fill="#14253A" stroke="#EAE5DA" />
-          <line x1="22" y1="9" x2="22" y2="35" stroke="#FFFFFF" stroke-width="2.2" />
-          <path d="M22 10.5 H14.5 C11.4 10.5 9.5 12.4 9.5 15.2 C9.5 18 11.4 19.9 14.5 19.9 H22" stroke="#FFFFFF" stroke-width="2.1" />
-          <path d="M17.2 19.9 L9.8 33.5" stroke="#FFFFFF" stroke-width="2.1" />
-          <path d="M22 10.5 H29.5 C32.6 10.5 34.5 12.4 34.5 15.2 C34.5 18 32.6 19.9 29.5 19.9 H22" stroke="#FFFFFF" stroke-width="2.1" />
-          <path d="M26.8 19.9 L34.2 33.5" stroke="#FFFFFF" stroke-width="2.1" />
-          <rect x="20.5" y="31.5" width="3" height="3" fill="#9E1B1B" />
+          <rect x="0" y="0" width="44" height="44" fill="#14253A" />
+          <rect x="0" y="40" width="44" height="4" fill="#9E1B1B" />
+          <text x="22" y="27" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="19" letter-spacing="-1.2">RR</text>
         </svg>
-        <div class="brand-name">Rahmani-Roudès<br /><span style="font-family:Inter,Arial,sans-serif;font-size:8pt;color:#9E1B1B;letter-spacing:0.22em;">Insights</span></div>
+        <div class="brand-name">Rahmani-Roudès<br /><span style="font-family:Inter,Arial,sans-serif;font-size:8pt;color:#9E1B1B;letter-spacing:0.24em;text-transform:uppercase;">INSIGHTS</span></div>
       </div>
       <div class="demo-pill sans">${escapeHtml(badgeText)}</div>
     </div>
@@ -386,7 +382,7 @@ export function renderReportPdfHtml(
       <div class="callout-title sans">Institutional Transparency &amp; Scope Notice</div>
       <p style="margin:0;font-size:9pt;">
         ${escapeHtml(report.aiGeneratedProvider ? `AI-Assisted Monograph Blueprint synthesized via ${report.aiGeneratedProvider}. ` : "")}
-        Formatted to the 11-section Rahmani-Roudès Insights editorial standard. Empirical corporate case studies require verified primary citation before commercial publication; conceptual diagrams illustrate structural relationships without fabricated statistics.
+        Formatted to the 11-section Rahmani-Roudès INSIGHTS editorial standard. Empirical corporate case studies require verified primary citation before commercial publication; conceptual diagrams illustrate structural relationships without fabricated statistics.
       </p>
     </div>
 
@@ -406,7 +402,7 @@ export function renderReportPdfHtml(
         </div>
       </div>
       <div class="cover-footer sans">
-        <span>${BRAND.name} · ${BRAND.tagline}</span>
+        <span>${BRAND.name} · Published by Jérôme M. Rahmani-Roudès</span>
         <span>${report.publishedAt || "2026 Editorial Edition"}</span>
       </div>
     </div>
