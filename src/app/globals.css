@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+:root {
+  --rri-navy: #14253A;
+  --rri-ivory: #EAE5DA;
+  --rri-ivory-soft: #F6F4EE;
+  --rri-slate: #657B8D;
+  --rri-white: #FFFFFF;
+  --rri-charcoal: #30343B;
+  --rri-crimson: #9E1B1B;
+  --rri-hairline: #DCD6CA;
+}
+
+@layer base {
+  html {
+    background-color: var(--rri-white);
+    color: var(--rri-charcoal);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--rri-white);
+    color: var(--rri-charcoal);
+    font-family: var(--font-rri-sans), system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, .font-serif-rri {
+    font-family: var(--font-rri-serif), Georgia, "Times New Roman", serif;
+    color: var(--rri-navy);
+  }
+
+  :where(a:any-link, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid var(--rri-navy);
+    outline-offset: 2px;
+  }
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  inset-block-start: -100px;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  background: var(--rri-navy);
+  color: var(--rri-white);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+}
+
+/* Editorial container & grids (HBR / print-inspired) */
+.rri-wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.rri-hair {
+  border: 0;
+  border-block-start: 1px solid var(--rri-hairline);
+  margin: 0;
+}
+
+/* Sharp 0px editorial buttons */
+.rri-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding: 0.65rem 1.35rem;
+  background: var(--rri-navy);
+  color: var(--rri-white);
+  border: 1px solid var(--rri-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.rri-btn-primary:hover {
+  background: #0D1A29;
+}
+
+.rri-btn-crimson {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding: 0.65rem 1.35rem;
+  background: var(--rri-crimson);
+  color: var(--rri-white);
+  border: 1px solid var(--rri-crimson);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.rri-btn-crimson:hover {
+  background: #7F1515;
+}
+
+.rri-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding: 0.65rem 1.35rem;
+  background: var(--rri-white);
+  color: var(--rri-navy);
+  border: 1px solid var(--rri-navy);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.rri-btn-outline:hover {
+  background: var(--rri-ivory-soft);
+}
+
+/* Native <dialog> modal scroll lock per modern-web-guidance */
+dialog.rri-dialog:modal {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--rri-navy);
+  background: var(--rri-white);
+  color: var(--rri-charcoal);
+  width: min(92vw, 540px);
+  max-block-size: 90dvb;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 24px 64px rgba(20, 37, 58, 0.22);
+}
+
+dialog.rri-dialog::backdrop {
+  background: rgba(20, 37, 58, 0.55);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Form field validation only after interaction (:user-invalid) */
+.rri-input {
+  width: 100%;
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-block-size: 46px;
+  padding: 0.65rem 0.85rem;
+  background: var(--rri-white);
+  color: var(--rri-charcoal);
+  border: 1px solid #8C857B;
+  border-radius: 0;
+}
+
+.rri-input:user-invalid {
+  border-color: var(--rri-crimson);
+  background: #FFF9F9;
+}
+
+.rri-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+  overflow: clip;
+}
+
+/* Hero grid engineered to avoid tablet squeeze at 768px-1024px */
+.rri-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .rri-hero-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 3.5rem;
+  }
+}
