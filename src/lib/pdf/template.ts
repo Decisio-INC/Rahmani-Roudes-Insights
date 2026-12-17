@@ -109,6 +109,18 @@ export function renderReportPdfHtml(
     custom?.strategicImplications ||
     `Designed specifically for ${report.targetAudience.join(", ")}. Capital allocation, promotion criteria, and audit telemetry must shift from rewarding headcount span-of-control toward owning resilient throughput, reversible experimentation gates, and audited decision quality.`;
 
+  const scqaSituation =
+    custom?.contextSignals
+      ? custom.contextSignals.split(/(?<=\.)\s+/)[0] || custom.contextSignals
+      : "Enterprises are re-architecting core operating layers as decision cycles compress below annual governance cadences.";
+  const scqaComplication =
+    custom?.emergingModels
+      ? custom.emergingModels.split(/(?<=\.)\s+/)[0] || custom.emergingModels
+      : "Legacy hierarchies introduce approval latency and coordination entropy when human-agent loops execute concurrently.";
+  const scqaResolution =
+    custom?.recommendations && custom.recommendations[0]
+      ? custom.recommendations[0]
+      : "Adopt polycentric governance, bounded delegation charters, and real-time audit telemetry across value streams.";
   const scenariosText =
     custom?.scenariosForesight ||
     "Over a 24-to-60-month horizon, firms diverge along governance readiness: organizations locking bounded delegation charters and real-time audit telemetry sustain asymmetric execution speed under tightening EU/global AI regulation, whereas uncoordinated automation triggers compounded coordination failure.";
@@ -588,15 +600,15 @@ export function renderReportPdfHtml(
         <div class="scqa-grid">
           <div>
             <div class="scqa-col-title sans">01 · Situation</div>
-            <p class="scqa-text">Enterprises are re-architecting core operating layers as decision cycles compress below annual governance cadences.</p>
+            <p class="scqa-text">${escapeHtml(scqaSituation)}</p>
           </div>
           <div>
             <div class="scqa-col-title sans">02 · Complication</div>
-            <p class="scqa-text">Legacy hierarchies introduce approval latency and coordination entropy when human-agent loops execute concurrently.</p>
+            <p class="scqa-text">${escapeHtml(scqaComplication)}</p>
           </div>
           <div>
             <div class="scqa-col-title sans">03 · Resolution</div>
-            <p class="scqa-text">Adopt polycentric governance, bounded delegation charters, and real-time audit telemetry across value streams.</p>
+            <p class="scqa-text">${escapeHtml(scqaResolution)}</p>
           </div>
         </div>
       </div>
@@ -641,7 +653,10 @@ export function renderReportPdfHtml(
     <p class="sub-deck">${escapeHtml(report.subtitle)}</p>
 
     <div class="two-col">
-      <p class="dropcap">${escapeHtml(report.editorialPresentation)}</p>
+      ${report.editorialPresentation
+        .split(/\n\n+/)
+        .map((para, idx) => `<p${idx === 0 ? ' class="dropcap"' : ""}>${escapeHtml(para)}</p>`)
+        .join("")}
       <p>${escapeHtml(contextText)}</p>
     </div>
 

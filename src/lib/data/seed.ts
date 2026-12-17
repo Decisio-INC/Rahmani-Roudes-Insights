@@ -526,6 +526,438 @@ export const INITIAL_REPORTS: Report[] = [
     publishedAt: "2026-09-10",
     updatedAt: "2026-12-16T00:00:00.000Z",
   },
+  {
+    id: "rri-11",
+    slug: "polycentric-governance-federated-operating-systems",
+    title: "Polycentric Governance & Federated Operating Systems",
+    subtitle: "Designing Sovereign Business Units, Capital Allocation Guardrails & Cross-Platform Interface Contracts",
+    collectionSlug: "organization-design",
+    status: "published",
+    isDemo: true,
+    isExecutiveOnly: false,
+    editorialPresentation:
+      "Demo Catalog Entry: Addresses the central structural paradox of multi-unit scale: centralization safeguards compliance and shared economics while choking frontline responsiveness, whereas unbridled decentralization triggers shadow IT, balance-sheet duplication, and strategic drift.\n\nDrawing on institutional governance theory and comparative enterprise architecture, this advanced monograph defines polycentric federation charters—showing boards how to anchor capital discipline, security baselines, and API interface contracts at the core while granting autonomous units full execution sovereignty.",
+    questionsAnswered: [
+      "Where should headquarters retain absolute veto rights versus delegating full operational and pricing sovereignty?",
+      "How do federated interface contracts and internal APIs eliminate cross-division steering committee friction?",
+      "What capital-clawback and unit-telemetry guardrails allow autonomous subsidiaries to move fast without jeopardizing solvency?",
+      "How should shared enterprise platforms price internal services so value streams choose adoption on merit rather than mandate?",
+    ],
+    keyTakeaways: [
+      "Demo Preview: Polycentric governance charter mapping statutory reserving, capital gates, and local execution domains.",
+      "Demo Preview: Architecture for platform-as-a-product SLA treaties replacing matrixed committee approvals.",
+      "Demo Preview: Structural diagnostics isolating destructive shadow-overhead versus productive sovereign agility.",
+      "Demo Preview: Complete SCQA brief, Exhibits 1 to 4, and board implementation sequencing tables.",
+    ],
+    targetAudience: [
+      "Group CEOs & Holding Boards",
+      "Chief Operating Officers",
+      "Enterprise Architects",
+    ],
+    topics: ["Organizational Design", "Beyond Hierarchy", "New Operating Models"],
+    format: "Digital PDF (A4) · Demo Template Excerpt",
+    pageCount: 48,
+    priceEur: 79,
+    hasFreeSample: true,
+    sampleAvailableNow: true,
+    fullAvailableNow: false,
+    coverTheme: "#14253A",
+    publishedAt: "2026-12-12",
+    updatedAt: "2026-12-17T00:00:00.000Z",
+    customSections: {
+      contextSignals:
+        "Across diversified groups and expanding software-industrial hybrids, multi-layer matrix coordination consumes disproportionate executive bandwidth. Rising compute, compliance, and localization demands force boards to replace uniform central mandates with federated constitutional rules.",
+      emergingModels:
+        "Contrasts classical Hub-and-Spoke Command with Polycentric Constitutional Federation: thin shared-platform cores governed by versioned data contracts alongside P&L-autonomous customer pods subject to real-time risk bounds.",
+      strategicImplications:
+        "Holdings that transition to polycentric SLAs slash time-to-decision for local commercial launches while reducing headquarters staff overhead and cross-functional escalation loops.",
+      scenariosForesight:
+        "Over 36 to 60 months, rigid single-speed corporations fracture under regional regulatory divergence, while federated peers scale compliant regional variants from a unified core.",
+      recommendations: [
+        "Publish a two-page Constitutional Authority Charter explicitly separating group reserved powers from autonomous unit mandates.",
+        "Convert internal shared services onto metered transparency contracts with opt-out benchmarks for non-regulatory capabilities.",
+        "Audit matrix sign-off chains quarterly to retire redundant dual-reporting vetoes.",
+      ],
+    },
+  },
+  {
+    id: "rri-12",
+    slug: "multi-agent-enterprise-orchestration-risk-telemetry",
+    title: "Multi-Agent Enterprise Orchestration & Risk Telemetry",
+    subtitle: "Governing Cascading Autonomous Workflows, Deterministic Policy Engines & Fiduciary Audit Trails",
+    collectionSlug: "ai-native-organizations",
+    status: "published",
+    isDemo: true,
+    isExecutiveOnly: false,
+    editorialPresentation:
+      "Demo Catalog Entry: Moves beyond single-agent productivity copilots into the architectural frontier where chains of specialized agents plan, invoke APIs, modify records, and hand off deliverables autonomously across enterprise workflows.\n\nThis advanced technical-organizational study isolates compound failure risks—probabilistic drift, silent hallucination propagation across handoffs, and orphan fiduciary liability—and specifies deterministic circuit breakers, confidence budgets, and verifiable audit ledgers fit for regulated boards.",
+    questionsAnswered: [
+      "How do failure probabilities compound when three or more autonomous agents chain actions across financial or legal APIs?",
+      "What deterministic policy-engine guardrails must wrap probabilistic reasoning before production autonomy is granted?",
+      "Where should human-in-the-loop checkpoints sit so escalation budgets prevent alert fatigue without rubber-stamping?",
+      "What immutable event telemetry satisfies EU AI Act risk audits and board fiduciary accountability?",
+    ],
+    keyTakeaways: [
+      "Demo Preview: Deterministic wrapper blueprint separating stochastic model inference from hard transactional execution rules.",
+      "Demo Preview: Dynamic escalation calibration balancing automation throughput against reversible risk thresholds.",
+      "Demo Preview: End-to-end provenance logging standard tracking tool calls, model versions, and delegated human principals.",
+      "Demo Preview: Full multi-exhibit PDF monograph framed for CTOs, CROs, and AI Transformation Leads.",
+    ],
+    targetAudience: [
+      "Chief Technology Officers",
+      "Chief Risk & Compliance Officers",
+      "AI Architecture Leads",
+    ],
+    topics: ["The Agentic Organization", "Intelligent Automation", "AI Operating Models"],
+    format: "Digital PDF (A4) · Demo Template Excerpt",
+    pageCount: 44,
+    priceEur: 79,
+    hasFreeSample: true,
+    sampleAvailableNow: true,
+    fullAvailableNow: false,
+    coverTheme: "#6E1F2A",
+    publishedAt: "2026-12-14",
+    updatedAt: "2026-12-17T00:00:00.000Z",
+    customSections: {
+      contextSignals:
+        "Enterprise AI deployments are crossing the boundary from passive text generation to stateful tool execution across ERP, CRM, and underwriting pipelines. Unchecked agent-to-agent chaining introduces correlated tail failures invisibly.",
+      emergingModels:
+        "Defines Guarded Agentic Orchestration: decoupled reasoning planes paired with non-negotiable schema validators, idempotent state locks, financial exposure caps, and cryptographic provenance traces.",
+      strategicImplications:
+        "Risk and Legal leaders shift from downstream manual compliance checks to encoding policy-as-code directly inside agent runtime supervisors prior to deployment.",
+      scenariosForesight:
+        "Under strict liability enforcement across 2026-2030, firms operating auditable deterministic policy engines capture compounding margin gains without catastrophic remediation freezes.",
+      recommendations: [
+        "Enforce zero direct write permissions for unverified agents; route mutations through deterministic policy-gated state services.",
+        "Assign a named executive risk owner and automated circuit-breaker budget to every multi-agent production pipeline.",
+        "Mandate immutable ledger capture linking every external tool action to its input prompt state and policy approval.",
+      ],
+    },
+  },
+  {
+    id: "rri-13",
+    slug: "algorithmic-strategy-executive-judgment-uncertainty",
+    title: "Algorithmic Strategy & Executive Judgment Under Radical Uncertainty",
+    subtitle: "Calibrating Board Arbitration, Cognitive Diversity & Reversible Commitments Beyond Forecasting Models",
+    collectionSlug: "future-of-leadership",
+    status: "published",
+    isDemo: true,
+    isExecutiveOnly: false,
+    editorialPresentation:
+      "Demo Catalog Entry: When predictive analytics and synthetic research briefs make plausible strategic narratives instantaneous and virtually free, scarce competitive value shifts to non-consensus executive judgment.\n\nThis monograph scrutinizes executive complacency triggered by over-reliance on extrapolated consensus models, equipping CEOs and boards with structured premortem wargaming, Type-1 versus Type-2 capital-irreversibility filters, and cognitive-diversity decision protocols.",
+    questionsAnswered: [
+      "Why do consensus forecasting algorithms fail catastrophically at structural regime shifts, and how must C-suites compensate?",
+      "How can boards separate reversible fast-cycle bets from irreversible strategic commitments under time pressure?",
+      "What governance rituals prevent algorithmic synthesis from sanitizing healthy dissent inside executive committees?",
+      "How should leadership succession evaluate analytical originality rather than polished consensus compliance?",
+    ],
+    keyTakeaways: [
+      "Demo Preview: Irreversibility matrix calibrating approval rigor to decision half-life and capital exposure.",
+      "Demo Preview: Counter-consensus protocol countering synthetic-benchmark homogeneity in strategic planning.",
+      "Demo Preview: Structured red-team wargaming template testing core strategy assumptions against nonlinear discontinuities.",
+      "Demo Preview: Executive edition built on the 11-section institutional architecture and comparative Exhibits 1 to 4.",
+    ],
+    targetAudience: [
+      "CEOs & Managing Directors",
+      "Non-Executive Board Chairs",
+      "Chief Strategy Officers",
+    ],
+    topics: ["Decision-Making in Modern Organizations", "The Future of Executive Management", "The New Leadership Paradigm"],
+    format: "Digital PDF (A4) · Demo Template Excerpt",
+    pageCount: 39,
+    priceEur: 79,
+    hasFreeSample: true,
+    sampleAvailableNow: true,
+    fullAvailableNow: false,
+    coverTheme: "#30343B",
+    publishedAt: "2026-12-11",
+    updatedAt: "2026-12-17T00:00:00.000Z",
+    customSections: {
+      contextSignals:
+        "Universal access to foundation-model strategy memos risks homogenizing competitor roadmaps around shared historical priors. Competitive alpha migrates to leaders spotting non-linear discontinuities before models adapt.",
+      emergingModels:
+        "Pairs Algorithmic Baseline Generation with Adversarial Human Arbitration: automated weak-signal synthesis acts strictly as a foil for small, dissent-rewarded executive judgment cells.",
+      strategicImplications:
+        "Board evaluation shifts from grading quarterly variance vs. static forecasts toward auditing decision-quality hygiene, assumption invalidation speed, and capital exit discipline.",
+      scenariosForesight:
+        "Firms that cultivate institutional dissent and explicit pre-mortem stop-loss triggers outperform passive algorithm-followers during macro regime inversions.",
+      recommendations: [
+        "Separate every board investment memo into Type-1 (irreversible) and Type-2 (reversible) capital commitments with distinct gates.",
+        "Mandate independent written counter-theses before approving major M&A, platform transitions, or geographic expansions.",
+        "Establish pre-committed assumption-invalidation triggers so teams exit failing bets without political stigma.",
+      ],
+    },
+  },
+  {
+    id: "rri-14",
+    slug: "geopolitical-fragmentation-resilient-operating-footprints",
+    title: "Geopolitical Fragmentation & Resilient Operating Footprints",
+    subtitle: "Stress-Testing Sovereign Cloud Boundaries, Cross-Border Talent Mobility & Modular Supply Topologies",
+    collectionSlug: "strategic-foresight",
+    status: "published",
+    isDemo: true,
+    isExecutiveOnly: false,
+    editorialPresentation:
+      "Demo Catalog Entry: Analyzes how tightening data sovereignty laws, export restrictions, regional AI liability frameworks, and fractured supply regimes invalidate globally uniform corporate operating designs.\n\nDelivers a structural resilience blueprint for multinational leadership teams navigating multi-jurisdiction technology stacks, federated R&D hubs, and modular legal entity ring-fencing across US, European, and Asian corridors.",
+    questionsAnswered: [
+      "How do divergent US, EU, and APAC AI and data-localization rules fracture unified global IT operating architectures?",
+      "When should multinationals adopt modular regional entity ring-fencing versus maintaining tightly coupled hubs?",
+      "How can distributed R&D and talent pipelines preserve seamless innovation under cross-border visa and export constraints?",
+      "Which supply-topology buffers justify margin sacrifice today to prevent catastrophic operational lockouts tomorrow?",
+    ],
+    keyTakeaways: [
+      "Demo Preview: Footprint modularity charter aligning sovereign cloud boundaries with enterprise intellectual property protection.",
+      "Demo Preview: Stress-test framework evaluating concentration risk across compute providers, R&D talent nodes, and compliance regimes.",
+      "Demo Preview: Organizational design patterns for dual-stack regional compliance without duplicating product engineering.",
+      "Demo Preview: 24-to-60-month geopolitical scenario trajectories ready for board strategic offsites.",
+    ],
+    targetAudience: [
+      "Global Chief Operating Officers",
+      "Chief Strategy & Risk Officers",
+      "International General Counsel",
+    ],
+    topics: ["Strategic Scenarios", "Megatrends", "Future of Business"],
+    format: "Digital PDF (A4) · Demo Template Excerpt",
+    pageCount: 45,
+    priceEur: 79,
+    hasFreeSample: true,
+    sampleAvailableNow: true,
+    fullAvailableNow: false,
+    coverTheme: "#1D3B36",
+    publishedAt: "2026-12-09",
+    updatedAt: "2026-12-17T00:00:00.000Z",
+    customSections: {
+      contextSignals:
+        "Three decades of frictionless global operating integration are giving way to sovereign compute mandates, divergent AI compliance tiers, and bilateral technology export controls.",
+      emergingModels:
+        "Details Modular Sovereign Footprints: portable core software standards combined with legally ring-fenced regional data planes, local inference hosting, and multi-nodal engineering redundancy.",
+      strategicImplications:
+        "International expansion strategy must price geopolitical optionality and legal portability directly alongside labor arbitrage and tax efficiency.",
+      scenariosForesight:
+        "Over a 60-month horizon, brittle single-region cloud or talent dependencies expose incumbents to abrupt market-access halts, while modularly architected competitors re-route smoothly.",
+      recommendations: [
+        "Map single-point-of-failure jurisdictional exposure across inference infrastructure, core IP repositories, and critical engineering hubs.",
+        "Architect portability interfaces enabling workload and telemetry isolation inside sovereign EU and US enclaves.",
+        "Integrate quarterly regulatory-divergence wargames into executive capital allocation reviews.",
+      ],
+    },
+  },
+  {
+    id: "rri-15",
+    slug: "post-merger-structural-integration-entropy-reversal",
+    title: "Post-Merger Structural Integration & Entropy Reversal",
+    subtitle: "Preserving Acquired Capability Velocity While Eliminating Duplicated Bureaucracy & Platform Debt",
+    collectionSlug: "organizational-transformation",
+    status: "published",
+    isDemo: true,
+    isExecutiveOnly: false,
+    editorialPresentation:
+      "Demo Catalog Entry: Dissects the structural reason why strategic acquisitions routinely destroy value post-close: forcing high-velocity acquired teams into legacy parent approval cadences kills talent retention and product momentum before technical synergies materialize.\n\nEstablishes a phased 180-day integration architecture separating immediate treasury/risk alignment from selective capability ring-fencing and rationalized operating-model convergence.",
+    questionsAnswered: [
+      "Which integration workflows must unify within 30 days versus remaining deliberately federated for 12 to 24 months?",
+      "How can acquirers preserve entrepreneurial decision velocity inside high-growth AI or digital acquisitions?",
+      "What structural mechanisms extinguish duplicated governance layers rather than compounding combined bureaucracy?",
+      "How should technical architecture migration milestones link to earn-out governance without triggering toxic conflict?",
+    ],
+    keyTakeaways: [
+      "Demo Preview: 180-day structural integration blueprint isolating value-destroying premature homogenization.",
+      "Demo Preview: Ring-fencing vs. absorption decision tree calibrated by strategic rationale (scale synergy vs. capability acquisition).",
+      "Demo Preview: Governance scorecard preventing post-close headcount drift and shadow reporting expansion.",
+      "Demo Preview: Board-ready transformation sequencing matrix formatted in the RRI 11-section standard.",
+    ],
+    targetAudience: [
+      "M&A Integration Leads",
+      "Chief Transformation Officers",
+      "Private Equity Operating Partners",
+    ],
+    topics: ["Enterprise Transformation", "Organizational Change", "Transformation at Scale"],
+    format: "Digital PDF (A4) · Demo Template Excerpt",
+    pageCount: 47,
+    priceEur: 79,
+    hasFreeSample: true,
+    sampleAvailableNow: true,
+    fullAvailableNow: false,
+    coverTheme: "#657B8D",
+    publishedAt: "2026-12-06",
+    updatedAt: "2026-12-17T00:00:00.000Z",
+    customSections: {
+      contextSignals:
+        "Rising M&A focus on AI capability and vertical consolidation exposes traditional 100-day playbooks tailored to physical cost-cutting rather than talent and software velocity preservation.",
+      emergingModels:
+        "Compares Uniform Legacy Absorption against Stratified Capability Integration: unifying cyber, treasury, and fiduciary reporting immediately while protecting product architecture autonomy behind clean API boundaries.",
+      strategicImplications:
+        "Deal valuation models must price operating-model incompatibility risk upfront rather than discovering talent exodus and stalled product releases in year one.",
+      scenariosForesight:
+        "Acquirers adopting disciplined ring-fencing and asymmetric platform migration retain target technical leadership and accelerate cross-sell throughput over 24 to 48 months.",
+      recommendations: [
+        "Execute immediate fiduciary integration (treasury, security, statutory audit) on Day 1 without imposing legacy operational workflows.",
+        "Freeze acquired product-team reporting rhythms for 12 months unless unit KPIs trip pre-agreed exception thresholds.",
+        "Appoint an integration architect empowered to retire legacy overlapping committees rather than adding coordination layers.",
+      ],
+    },
+  },
+  {
+    id: "rri-16",
+    slug: "dual-speed-capital-reallocation-legacy-carve-outs",
+    title: "Dual-Speed Capital Reallocation & Legacy Carve-Outs",
+    subtitle: "Sequencing Core Margin Protection Alongside Ring-Fenced AI-Native Venture Growth Engines",
+    collectionSlug: "organizational-transformation",
+    status: "published",
+    isDemo: true,
+    isExecutiveOnly: false,
+    editorialPresentation:
+      "Demo Catalog Entry: Confronts the hardest capital allocation challenge facing established enterprises: funding cannibalizing AI-native business models and agile platforms without starving profitable core operations or allowing legacy immune systems to strangle new ventures.\n\nDetails ring-fenced corporate venture governance, staged venture-board milestone funding, and disciplined sunsetting of structurally obsolete legacy lines.",
+    questionsAnswered: [
+      "How do CFOs and CTOs design dual-speed hurdle rates evaluating legacy optimization separately from AI-native bets?",
+      "Why do internal innovation labs fail inside core P&Ls, and what carve-out structures fix accountability?",
+      "At what scale threshold should a ring-fenced venture re-integrate or spin out into an independent capital vehicle?",
+      "How should executives reallocate stranded legacy headcount and opex systematically toward strategic inflection areas?",
+    ],
+    keyTakeaways: [
+      "Demo Preview: Dual-speed capital charter pairing cash-engine yield targets with milestone-tranched venture options.",
+      "Demo Preview: Organizational carve-out architecture protecting internal AI ventures from legacy procurement and pricing rules.",
+      "Demo Preview: Disciplined sunset playbook freeing trapped organizational capacity from eroding product segments.",
+      "Demo Preview: Illustrated PDF executive dossier engineered for corporate transformation committees.",
+    ],
+    targetAudience: [
+      "Chief Financial Officers",
+      "Chief Transformation Officers",
+      "Corporate Venture Leads",
+    ],
+    topics: ["Corporate Reinvention", "Transformation Models", "Organizational Adaptation"],
+    format: "Digital PDF (A4) · Demo Template Excerpt",
+    pageCount: 43,
+    priceEur: 79,
+    hasFreeSample: true,
+    sampleAvailableNow: true,
+    fullAvailableNow: false,
+    coverTheme: "#657B8D",
+    publishedAt: "2026-12-03",
+    updatedAt: "2026-12-17T00:00:00.000Z",
+    customSections: {
+      contextSignals:
+        "Incumbents face acute pressure to protect short-term EBITDA while AI-native challengers undercut legacy labor-intensive cost baselines by orders of magnitude.",
+      emergingModels:
+        "Models Ambidextrous Capital Governance: separating Core Yield Streams (governed by ROIC and margin stability) from Venture Exploration Pods funded through seed-style tranche gates.",
+      strategicImplications:
+        "Eliminating undifferentiated flat across-the-board budget cuts frees decisive capital for transformational platform bets while enforcing rigorous kill criteria on stagnant initiatives.",
+      scenariosForesight:
+        "Enterprises pairing disciplined legacy sunsetting with protected AI venture engines sustain higher terminal multiples as markets re-rate structural adaptability.",
+      recommendations: [
+        "Ring-fence cannibalizing AI-native initiatives under dedicated venture-style stage gates immune to legacy annual overhead taxes.",
+        "Establish explicit sunset triggers for bottom-decile legacy workflows so released capital recycles automatically.",
+        "Link executive long-term incentives across both legacy cash conversion and verified growth-engine milestones.",
+      ],
+    },
+  },
+  {
+    id: "rri-17",
+    slug: "frontier-operating-economics-ai-native-vs-legacy-margins",
+    title: "Frontier Operating Economics: AI-Native vs. Legacy Margins",
+    subtitle: "Comparative Unit-Cost Architecture, Coordination Tax & Revenue-per-Employee Curves Across Archetypes",
+    collectionSlug: "organization-intelligence",
+    status: "published",
+    isDemo: true,
+    isExecutiveOnly: true,
+    editorialPresentation:
+      "Demo Executive Dossier: Quantifies how structural coordination costs—meetings, middle-layer reconciliation, multi-tier handoffs, and fixed administrative overhead—scale non-linearly in legacy hierarchies relative to lean, AI-orchestrated operating units.\n\nStructured as a comprehensive 68-page Executive Intelligence dossier, this benchmark pairs theoretical transaction-cost economics with comparative enterprise archetype topologies without relying on fabricated corporate claims.",
+    questionsAnswered: [
+      "How does the hidden coordination overhead tax erode gross margin gains as firms scale headcount beyond 1,000 employees?",
+      "Which cost lines scale sub-linearly with revenue inside compute-leveraged versus labor-leveraged firms?",
+      "What structural levers compress coordination cost without sacrificing regulatory compliance or customer quality?",
+      "How should boards benchmark compute-to-payroll ratios across peers undergoing structural AI modernization?",
+    ],
+    keyTakeaways: [
+      "Demo Preview: Flagship Executive Intelligence dossier (68 pages target) dissecting structural margin elasticity.",
+      "Demo Preview: Quantitative coordination-tax diagnostic measuring handoff friction across functional versus pod topologies.",
+      "Demo Preview: Margin bridge archetype mapping variable compute spend replacement of manual reconciliation overhead.",
+      "Demo Preview: Complete Exhibits 1 to 4 executive sample demonstrating RRI analytical rigor.",
+    ],
+    targetAudience: [
+      "Executive Intelligence Subscribers",
+      "CFOs & Institutional Investors",
+      "Chief Strategy Officers",
+    ],
+    topics: ["Comparative Organizational Studies", "Organizational Benchmarks", "GAFAM Organizational Models"],
+    format: "Executive Dossier PDF (A4) · Demo Template Excerpt",
+    pageCount: 68,
+    priceEur: 79,
+    hasFreeSample: true,
+    sampleAvailableNow: true,
+    fullAvailableNow: false,
+    coverTheme: "#5C4326",
+    publishedAt: "2026-12-15",
+    updatedAt: "2026-12-17T00:00:00.000Z",
+    customSections: {
+      contextSignals:
+        "Traditional productivity dashboards track isolated task speed while missing structural coordination overhead—leaving operating margins stagnant despite substantial enterprise software investment.",
+      emergingModels:
+        "Contrasts Labor-Scaled Administrative Pyramids against Compute-Scaled Value Pods: flattening intermediate reconciliation layers via automated event telemetry and modular unit ownership.",
+      strategicImplications:
+        "Capital committees must evaluate AI modernization investments on systemic coordination-layer elimination rather than micro-task time savings that never hit net operating margins.",
+      scenariosForesight:
+        "Between 2026 and 2030, valuation spreads widen sharply between organizations capturing structural overhead compression and incumbents layering AI costs atop unchanged pyramids.",
+      recommendations: [
+        "Baseline end-to-end transaction cycle cost and handoff count per revenue unit before allocating automation budgets.",
+        "Measure modernization ROI strictly through retired reconciliation layers and compressed working-capital cycles.",
+        "Require business cases to show unit-margin expansion net of recurring inference and observability infrastructure cost.",
+      ],
+    },
+  },
+  {
+    id: "rri-18",
+    slug: "autonomous-rd-labs-asymmetric-speed-topologies",
+    title: "Autonomous R&D Labs & Asymmetric Speed Topologies",
+    subtitle: "Benchmarking Discovery Pods, Non-Linear Invention Velocity & Technical Fellow Governance Structures",
+    collectionSlug: "organization-intelligence",
+    status: "published",
+    isDemo: true,
+    isExecutiveOnly: false,
+    editorialPresentation:
+      "Demo Catalog Entry: Compares how frontier technology organizations and research-intensive industrials organize exploratory R&D labs to avoid suffocating breakthrough invention inside short-term commercial roadmaps.\n\nAnalyzes dual technical-fellow ladders, hypothesis-driven tranche funding, researcher-product translation contracts, and structural safeguards preventing lab isolation from becoming commercially irrelevant ivory towers.",
+    questionsAnswered: [
+      "How do top R&D organizations govern open-ended research portfolios without succumbing to rigid quarterly KPIs?",
+      "What handover mechanisms smoothly transition high-risk lab breakthroughs into scaled commercial product lines?",
+      "How should technical fellow tracks balance individual contributor prestige with executive resource influence?",
+      "Which metrics capture genuine invention velocity rather than vanity patent filing counts or slide prototypes?",
+    ],
+    keyTakeaways: [
+      "Demo Preview: Organizational design benchmark comparing central research labs, embedded squads, and hybrid translational pods.",
+      "Demo Preview: Technical fellow authority blueprint retaining top scientific and architectural talent without forced management pivots.",
+      "Demo Preview: Technology-transfer interface charter solving the notorious lab-to-production valley of death.",
+      "Demo Preview: Standardized RRI 11-section PDF sample ready for immediate R&D leadership evaluation.",
+    ],
+    targetAudience: [
+      "Chief Technology & Science Officers",
+      "R&D Portfolio Directors",
+      "Technical Fellows & Innovation VPs",
+    ],
+    topics: ["Startup Organizational Models", "Company Intelligence", "Best Practices and Emerging Models"],
+    format: "Digital PDF (A4) · Demo Template Excerpt",
+    pageCount: 41,
+    priceEur: 79,
+    hasFreeSample: true,
+    sampleAvailableNow: true,
+    fullAvailableNow: false,
+    coverTheme: "#5C4326",
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-17T00:00:00.000Z",
+    customSections: {
+      contextSignals:
+        "Compressed scientific and software R&D cycles make multi-year linear waterfall research uncompetitive, yet embedding every researcher onto short-term sales tickets kills long-horizon optionality.",
+      emergingModels:
+        "Maps Translational Discovery Architectures: compact exploratory pods funded on technical falsification milestones paired with joint engineering handoff teams dedicated to commercial hardening.",
+      strategicImplications:
+        "Technical organizations unlock disproportionate invention leverage by rewarding senior individual contributors on architectural mastery rather than forcing management transitions.",
+      scenariosForesight:
+        "Firms with dual-track career parity and fluid lab-to-product translation capture multi-year compounding IP leads while legacy peers churn elite engineering talent.",
+      recommendations: [
+        "Institute parallel compensation and decision-rights parity between Principal Technical Fellows and VP Management tracks.",
+        "Ring-fence 10–15% exploratory R&D funding strictly against falsifiable technical milestones rather than commercial quarterly revenue.",
+        "Assign co-located translational engineers early during lab validation to eliminate commercialization handoff delays.",
+      ],
+    },
+  },
 ];
 
 export const INITIAL_OFFERS: Offer[] = [
