@@ -86,7 +86,7 @@ function buildFallbackPdfBuffer(
   page1 += "0.078 0.145 0.227 rg /F4 13.5 Tf 1 0 0 1 99 755 Tm (Rahmani-Roudes) Tj\n";
   page1 += "0.62 0.106 0.106 rg /F2 8 Tf 1 0 0 1 99 741 Tm (I N S I G H T S) Tj\n";
   page1 += "0.396 0.482 0.553 rg /F2 7.5 Tf 1 0 0 1 358 748 Tm (" +
-    (variant === "sample" ? "FREE EXECUTIVE EXCERPT · DEMO" : "INSTITUTIONAL EDITION") +
+    (variant === "sample" ? "FREE EXECUTIVE EXCERPT" : "COMMERCIAL MONOGRAPH") +
     ") Tj\n";
   page1 += `0.62 0.106 0.106 rg /F2 8.5 Tf 1 0 0 1 54 670 Tm (COLLECTION ${toAsciiSafe(colLabel.toUpperCase())}) Tj\n`;
 
@@ -272,7 +272,7 @@ export async function generateOrGetReportPdf(
           `--print-to-pdf=${pdfPath}`,
           fileUrl,
         ],
-        { timeout: 30000 }
+        { timeout: 60000 }
       );
       if (fs.existsSync(pdfPath)) {
         return {

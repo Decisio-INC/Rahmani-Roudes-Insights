@@ -1,4 +1,5 @@
 import { BRAND, RRI_FRAMEWORK_STAGES } from "@/lib/data/seed";
+import { renderFullMonographChapters } from "@/lib/pdf/chapters";
 import type { Collection, Report } from "@/lib/types";
 
 function escapeHtml(text: string): string {
@@ -7,6 +8,13 @@ function escapeHtml(text: string): string {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function stripDemoLabels(text: string): string {
+  return text
+    .replace(/^Demo Catalog Entry:\s*/i, "")
+    .replace(/^Demo Executive Dossier:\s*/i, "")
+    .replace(/^Demo Preview:\s*/i, "");
 }
 
 function renderCoverArtworkSvg(accent: string, collectionSlug: string): string {
@@ -88,51 +96,147 @@ export function renderReportPdfHtml(
 ): string {
   const isSample = variant === "sample";
   const badgeText = isSample
-    ? "FREE EXECUTIVE EXCERPT · DEMO EDITION"
-    : report.isDemo
-    ? "INSTITUTIONAL TEMPLATE · DEMO EDITION"
+    ? "FREE EXECUTIVE EXCERPT"
+    : report.isExecutiveOnly
+    ? "EXECUTIVE INTELLIGENCE DOSSIER"
     : "COMMERCIAL RESEARCH MONOGRAPH";
 
   const collectionTitle = collection?.title ?? report.collectionSlug;
   const accentColor = report.coverTheme || "#14253A";
   const custom = report.customSections;
 
+  const presentationText = stripDemoLabels(report.editorialPresentation);
+  const takeawaysList = report.keyTakeaways.map(stripDemoLabels);
+
   const contextText =
     custom?.contextSignals ||
-    `Within ${collectionTitle}, senior executives face compounding operating-model entropy as autonomous software execution, shortened product half-lives, and volatile capital markets outpace multi-layer approval chains. Isolating where structural latency accumulates allows leadership to redesign governance interfaces before competitive erosion becomes irreversible.`;
+    `Within ${collectionTitle}, senior executives confront rising operating-model entropy as execution cycles outpace traditional multi-tier approval cadences. Isolating where structural latency accumulates allows boards to redesign governance interfaces around ${report.title}.`;
 
   const modelsText =
     custom?.emergingModels ||
-    "Three structural archetypes govern modern institutional transitions: (1) Classical Functional Pyramids optimized for predictable compliance, (2) Modular Value-Stream Networks reducing cross-unit handoffs, and (3) Guarded Agentic Operating Architectures combining deterministic policy engines with human fiduciary oversight.";
+    "Three structural archetypes govern modern institutional transitions: Classical Functional Pyramids optimized for predictable compliance, Modular Value-Stream Networks reducing handoffs, and Guarded Target Architectures combining explicit boundaries with measurable telemetry.";
 
   const implicationsText =
     custom?.strategicImplications ||
-    `Designed specifically for ${report.targetAudience.join(", ")}. Capital allocation, promotion criteria, and audit telemetry must shift from rewarding headcount span-of-control toward owning resilient throughput, reversible experimentation gates, and audited decision quality.`;
+    `Prepared specifically for ${report.targetAudience.join(", ")}. Aligns capital allocation, managerial accountability, and oversight telemetry around durable institutional throughput.`;
 
-  const scqaSituation =
-    custom?.contextSignals
-      ? custom.contextSignals.split(/(?<=\.)\s+/)[0] || custom.contextSignals
-      : "Enterprises are re-architecting core operating layers as decision cycles compress below annual governance cadences.";
-  const scqaComplication =
-    custom?.emergingModels
-      ? custom.emergingModels.split(/(?<=\.)\s+/)[0] || custom.emergingModels
-      : "Legacy hierarchies introduce approval latency and coordination entropy when human-agent loops execute concurrently.";
-  const scqaResolution =
-    custom?.recommendations && custom.recommendations[0]
-      ? custom.recommendations[0]
-      : "Adopt polycentric governance, bounded delegation charters, and real-time audit telemetry across value streams.";
   const scenariosText =
     custom?.scenariosForesight ||
-    "Over a 24-to-60-month horizon, firms diverge along governance readiness: organizations locking bounded delegation charters and real-time audit telemetry sustain asymmetric execution speed under tightening EU/global AI regulation, whereas uncoordinated automation triggers compounded coordination failure.";
+    "Across a 24-to-60-month horizon, enterprises diverge along structural governance readiness: institutions locking explicit delegation charters and telemetry sustain compounding advantage under tightening regulation.";
 
   const recommendations =
     custom?.recommendations && custom.recommendations.length > 0
       ? custom.recommendations
       : [
-          "Codify explicit decision-rights tiers separating irreversible capital/fiduciary choices from bounded automated execution.",
-          "Re-anchor quarterly funding cadence around value-stream outcomes and cross-functional platform contracts rather than static silos.",
-          "Deploy observable human-in-the-loop escalation gates before scaling high-autonomy AI workflows across regulated operations.",
+          "Codify explicit decision-rights tiers separating irreversible capital/fiduciary choices from bounded operational execution.",
+          "Re-anchor quarterly funding cadence around value-stream outcomes and cross-functional interface contracts rather than static silos.",
+          "Deploy observable oversight gates and escalation budgets prior to enterprise-wide workflow scaling.",
         ];
+
+  const scqaSituation =
+    custom?.contextSignals?.split(/(?<=\.)\s+/)[0] ||
+    contextText.split(/(?<=\.)\s+/)[0];
+  const scqaComplication =
+    custom?.emergingModels?.split(/(?<=\.)\s+/)[0] ||
+    modelsText.split(/(?<=\.)\s+/)[0];
+  const scqaResolution = recommendations[0];
+
+  const page2ActionTitle =
+    custom?.page2ActionTitle ||
+    `${report.title}: Resolving Structural Tension Between Speed and Governance Rigor`;
+  const pullQuote =
+    custom?.pullQuote ||
+    "Structural advantage belongs not to the largest hierarchy, but to the organization that removes coordination latency without diluting accountability.";
+  const page3ActionTitle =
+    custom?.page3ActionTitle ||
+    "Mapping Structural Authority Against Execution Speed Isolates Target Operating Designs";
+  const exhibit1Title =
+    custom?.exhibit1Title ||
+    `Governance Control vs. Execution Velocity in ${report.title}`;
+  const exhibit1XAxis =
+    custom?.exhibit1XAxis || "Operational Decision Velocity & Bounded Autonomy →";
+  const exhibit1YAxis = custom?.exhibit1YAxis || "Governance Control →";
+  const exhibit1QuadTopLeft =
+    custom?.exhibit1QuadTopLeft || "HIGH CONTROL / LOW VELOCITY";
+  const exhibit1QuadTopRight =
+    custom?.exhibit1QuadTopRight || "TARGET ZONE: COHERENT AUTONOMY";
+  const exhibit1Nodes = custom?.exhibit1Nodes || [
+    "Classical Pyramid",
+    "Ad-Hoc Silos",
+    "Modular Streams",
+    "Target Architecture",
+  ];
+
+  const page4ActionTitle =
+    custom?.page4ActionTitle ||
+    `Comparative Operating Topologies Exhibit Divergent Economics for ${report.title}`;
+  const exhibit2Title =
+    custom?.exhibit2Title ||
+    `Comparative Structural Matrix · ${collectionTitle}`;
+  const comparisonCols = custom?.comparisonColumns || [
+    "Legacy Model",
+    "Transitional Network",
+    "Frontier Target Model",
+  ];
+  const comparisonRows = custom?.comparisonRows || [
+    {
+      dimension: "Primary Coordination Unit",
+      col1: "Functional department",
+      col2: "Cross-functional product squad",
+      col3: "Bounded autonomous capability pod",
+    },
+    {
+      dimension: "Decision Latency",
+      col1: "High (multi-tier approvals)",
+      col2: "Moderate (quarterly OKR cycles)",
+      col3: "Low (policy-gated execution)",
+    },
+    {
+      dimension: "Capital Reallocation",
+      col1: "Annual static budgets",
+      col2: "Semi-annual portfolio reviews",
+      col3: "Continuous telemetry-linked shifts",
+    },
+    {
+      dimension: "Control Mechanism",
+      col1: "Supervisory span-of-control",
+      col2: "Outcome SLAs & charters",
+      col3: "Deterministic guardrails & logs",
+    },
+    {
+      dimension: "Failure Mode",
+      col1: "Operating entropy & delay",
+      col2: "Platform duplication drift",
+      col3: "Uncaught cascades if ungated",
+    },
+  ];
+
+  const page5ActionTitle =
+    custom?.page5ActionTitle ||
+    `A 24-to-60-Month Bifurcation Separates Structural Leaders Around ${report.title}`;
+  const exhibit3Title =
+    custom?.exhibit3Title ||
+    `60-Month Strategic Trajectory Under Divergent Structural Choices`;
+  const exhibit3Lines = custom?.exhibit3Lines || [
+    "Target Frontier Architecture",
+    "Incremental Modular Shift",
+    "Legacy Extrapolation",
+  ];
+
+  const page6ActionTitle =
+    custom?.page6ActionTitle ||
+    "Executive Sequencing Anchors Accountability Across Immediate and Medium-Term Horizons";
+  const recOwners = custom?.recommendationOwners || ["CEO / CSO", "COO / CFO", "CRO / CTO"];
+  const recHorizons = custom?.recommendationHorizons || [
+    "0–90 Days",
+    "3–9 Months",
+    "6–18 Months",
+  ];
+  const recGates = custom?.recommendationGates || [
+    "Charter signed & published",
+    "Reallocation gate activated",
+    "Audit telemetry verified",
+  ];
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -192,7 +296,7 @@ export function renderReportPdfHtml(
       font-family: Georgia, "Times New Roman", serif;
       color: #262A30;
       font-size: 10pt;
-      line-height: 1.58;
+      line-height: 1.56;
       background: #FFFFFF;
     }
     .sans {
@@ -247,7 +351,7 @@ export function renderReportPdfHtml(
       grid-template-columns: 1.28fr 0.72fr;
       gap: 18pt;
       align-items: center;
-      margin: 14mm 0 10mm 0;
+      margin: 12mm 0 8mm 0;
     }
     .collection-kicker {
       display: inline-flex;
@@ -267,18 +371,18 @@ export function renderReportPdfHtml(
       background: #9E1B1B;
     }
     .cover-title {
-      font-size: 28pt;
-      line-height: 1.08;
+      font-size: 27pt;
+      line-height: 1.09;
       color: #14253A;
-      margin: 0 0 12pt 0;
+      margin: 0 0 11pt 0;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
     .cover-subtitle {
-      font-size: 11.5pt;
+      font-size: 11.2pt;
       line-height: 1.44;
       color: #354350;
-      margin: 0 0 16pt 0;
+      margin: 0 0 14pt 0;
     }
     .cover-rule {
       width: 48mm;
@@ -289,8 +393,8 @@ export function renderReportPdfHtml(
       background: #FCFBF8;
       border: 1pt solid #DCD6CA;
       border-top: 2.5pt solid #14253A;
-      padding: 12pt 14pt;
-      margin-bottom: 12pt;
+      padding: 11pt 13pt;
+      margin-bottom: 11pt;
     }
     .scqa-label {
       font-size: 7.5pt;
@@ -314,16 +418,16 @@ export function renderReportPdfHtml(
       margin-bottom: 3pt;
     }
     .scqa-text {
-      font-size: 8.2pt;
-      line-height: 1.42;
+      font-size: 8pt;
+      line-height: 1.4;
       color: #354350;
       margin: 0;
     }
     .callout {
       background: #F6F4EE;
       border-left: 3pt solid #9E1B1B;
-      padding: 10pt 12pt;
-      margin: 10pt 0;
+      padding: 9pt 12pt;
+      margin: 9pt 0;
     }
     .callout-title {
       font-size: 7.5pt;
@@ -331,7 +435,7 @@ export function renderReportPdfHtml(
       letter-spacing: 0.13em;
       color: #14253A;
       font-weight: 700;
-      margin-bottom: 4pt;
+      margin-bottom: 3.5pt;
     }
     .cover-meta {
       display: grid;
@@ -339,7 +443,7 @@ export function renderReportPdfHtml(
       gap: 10pt;
       border-top: 1pt solid #D4CEC2;
       border-bottom: 1pt solid #D4CEC2;
-      padding: 10pt 0;
+      padding: 9pt 0;
       font-size: 8pt;
     }
     .meta-label {
@@ -355,14 +459,14 @@ export function renderReportPdfHtml(
       line-height: 1.3;
     }
     .cover-footer {
-      padding-top: 9pt;
+      padding-top: 8pt;
       display: flex;
       justify-content: space-between;
       font-size: 7.5pt;
       color: #546677;
     }
     .section {
-      margin-bottom: 16pt;
+      margin-bottom: 14pt;
     }
     .page-break {
       page-break-before: always;
@@ -376,37 +480,38 @@ export function renderReportPdfHtml(
       margin-bottom: 3pt;
     }
     .action-title {
-      font-size: 16.5pt;
+      font-size: 15.5pt;
       line-height: 1.18;
       color: #14253A;
-      margin: 0 0 10pt 0;
-      padding-bottom: 6pt;
+      margin: 0 0 9pt 0;
+      padding-bottom: 5pt;
       border-bottom: 1.5pt solid #14253A;
       font-weight: 700;
     }
     .sub-deck {
-      font-size: 10pt;
+      font-size: 9.8pt;
       font-style: italic;
       color: #475868;
-      margin: -4pt 0 12pt 0;
+      margin: -3pt 0 10pt 0;
     }
     h3 {
       font-size: 10.5pt;
       color: #14253A;
-      margin: 12pt 0 5pt 0;
+      margin: 11pt 0 5pt 0;
       letter-spacing: 0.01em;
     }
     p {
-      margin: 0 0 8pt 0;
+      margin: 0 0 7.5pt 0;
     }
     .two-col {
       column-count: 2;
       column-gap: 18pt;
       text-align: justify;
+      font-size: 9.6pt;
     }
     .dropcap::first-letter {
       float: left;
-      font-size: 31pt;
+      font-size: 29pt;
       line-height: 0.84;
       padding-right: 6pt;
       padding-top: 2pt;
@@ -417,31 +522,31 @@ export function renderReportPdfHtml(
       border-top: 1.5pt solid #9E1B1B;
       border-bottom: 1.5pt solid #14253A;
       background: #FCFBF8;
-      padding: 10pt 12pt;
-      margin: 12pt 0;
+      padding: 9pt 12pt;
+      margin: 10pt 0;
       font-style: italic;
-      font-size: 10.5pt;
-      line-height: 1.48;
+      font-size: 10pt;
+      line-height: 1.46;
       color: #14253A;
       break-inside: avoid;
     }
     ul {
-      margin: 5pt 0 9pt 0;
+      margin: 4pt 0 8pt 0;
       padding-left: 15pt;
     }
     li {
-      margin-bottom: 4.5pt;
+      margin-bottom: 4pt;
     }
     .exhibit-card {
       border: 1pt solid #D4CEC2;
       background: #FFFFFF;
-      padding: 11pt 12pt;
-      margin: 12pt 0;
+      padding: 10pt 12pt;
+      margin: 10pt 0;
       break-inside: avoid;
     }
     .exhibit-header {
       border-bottom: 1pt solid #EAE5DA;
-      padding-bottom: 6pt;
+      padding-bottom: 5pt;
       margin-bottom: 8pt;
     }
     .exhibit-id {
@@ -452,24 +557,24 @@ export function renderReportPdfHtml(
       color: #9E1B1B;
     }
     .exhibit-title {
-      font-size: 11pt;
+      font-size: 10.8pt;
       font-weight: 700;
       color: #14253A;
       margin-top: 2pt;
       line-height: 1.25;
     }
     .exhibit-source {
-      font-size: 7.5pt;
+      font-size: 7.3pt;
       color: #657B8D;
-      margin-top: 6pt;
+      margin-top: 5pt;
       border-top: 0.5pt solid #EAE5DA;
       padding-top: 4pt;
     }
     .zoom-box {
       background: #EAEEF2;
       border-left: 3pt solid #14253A;
-      padding: 9pt 12pt;
-      margin: 10pt 0;
+      padding: 8.5pt 11pt;
+      margin: 9pt 0;
       break-inside: avoid;
     }
     .zoom-kicker {
@@ -483,14 +588,14 @@ export function renderReportPdfHtml(
     .pillars-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 9pt;
-      margin: 10pt 0;
+      gap: 8pt;
+      margin: 9pt 0;
       break-inside: avoid;
     }
     .pillar-card {
       border: 1pt solid #D4CEC2;
       background: #FCFBF8;
-      padding: 8pt 9pt;
+      padding: 7.5pt 8.5pt;
     }
     .pillar-num {
       font-size: 7pt;
@@ -499,22 +604,22 @@ export function renderReportPdfHtml(
       letter-spacing: 0.12em;
     }
     .pillar-head {
-      font-size: 9pt;
+      font-size: 8.5pt;
       font-weight: 700;
       color: #14253A;
-      margin: 2pt 0 4pt 0;
+      margin: 2pt 0 3.5pt 0;
     }
     .framework-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6pt;
-      margin: 10pt 0;
+      margin: 9pt 0;
       break-inside: avoid;
     }
     .framework-box {
       border: 1pt solid #D4CEC2;
       background: #FCFBF8;
-      padding: 7pt;
+      padding: 6.5pt;
     }
     .framework-step {
       font-size: 8.5pt;
@@ -531,20 +636,20 @@ export function renderReportPdfHtml(
     table {
       width: 100%;
       border-collapse: collapse;
-      margin: 6pt 0 4pt 0;
-      font-size: 8.3pt;
+      margin: 5pt 0 4pt 0;
+      font-size: 8.2pt;
     }
     th {
       background: #14253A;
       color: #FFFFFF;
       font-weight: 700;
-      padding: 6.5pt 7pt;
+      padding: 6pt 7pt;
       text-align: left;
       border: 0.5pt solid #14253A;
     }
     td {
       border: 0.5pt solid #D4CEC2;
-      padding: 6pt 7pt;
+      padding: 5.5pt 7pt;
       text-align: left;
       vertical-align: top;
       color: #262A30;
@@ -556,8 +661,8 @@ export function renderReportPdfHtml(
       display: flex;
       justify-content: space-between;
       border-bottom: 0.5pt dotted #B8B0A2;
-      padding: 4.5pt 0;
-      font-size: 9pt;
+      padding: 4pt 0;
+      font-size: 8.8pt;
     }
   </style>
 </head>
@@ -614,10 +719,10 @@ export function renderReportPdfHtml(
       </div>
 
       <div class="callout">
-        <div class="callout-title sans">Institutional Scope &amp; Analytical Transparency</div>
-        <p style="margin:0;font-size:8.5pt;">
-          ${escapeHtml(report.aiGeneratedProvider ? `Structural draft prepared with ${report.aiGeneratedProvider}. ` : "")}
-          Engineered to the 11-section Rahmani-Roudès Insights standard. Diagrams illustrate causal structural mechanics; empirical company citations are strictly verified prior to commercial release.
+        <div class="callout-title sans">Institutional Scope &amp; Analytical Rigor</div>
+        <p style="margin:0;font-size:8.4pt;">
+          ${escapeHtml(report.aiGeneratedProvider ? `Prepared with ${report.aiGeneratedProvider}. ` : "")}
+          Engineered to the 11-section Rahmani-Roudès Insights monograph standard. Exhibits model causal organizational relationships without fabricated enterprise metrics or unverified case figures.
         </p>
       </div>
 
@@ -627,7 +732,7 @@ export function renderReportPdfHtml(
           <div class="meta-value">${escapeHtml(collectionTitle)}</div>
         </div>
         <div>
-          <div class="meta-label">Framework</div>
+          <div class="meta-label">Methodology</div>
           <div class="meta-value">Scan · Analyze · Decode</div>
         </div>
         <div>
@@ -635,13 +740,13 @@ export function renderReportPdfHtml(
           <div class="meta-value">Jérôme M. Rahmani-Roudès</div>
         </div>
         <div>
-          <div class="meta-label">Edition</div>
-          <div class="meta-value">${escapeHtml(report.pageCount ? `${report.pageCount} pp · Digital A4` : report.format)}</div>
+          <div class="meta-label">Format</div>
+          <div class="meta-value">${escapeHtml(report.pageCount ? `${report.pageCount} pp · Digital A4` : "Digital A4 PDF")}</div>
         </div>
       </div>
       <div class="cover-footer sans">
         <span>Rahmani-Roudès Insights · ${BRAND.tagline}</span>
-        <span>${report.publishedAt || "2026 Editorial Edition"}</span>
+        <span>${report.publishedAt || "2026 Edition"}</span>
       </div>
     </div>
   </section>
@@ -649,37 +754,35 @@ export function renderReportPdfHtml(
   <!-- PAGE 2: EXECUTIVE SUMMARY (TWO-COLUMN FEATURE + PYRAMID QUESTIONS + ZOOM-IN) -->
   <section class="section">
     <div class="section-num sans">01 · Executive Synthesis</div>
-    <h2 class="action-title">Strategic Clarity Requires Closing the Gap Between Decision Speed and Governance Control</h2>
+    <h2 class="action-title">${escapeHtml(page2ActionTitle)}</h2>
     <p class="sub-deck">${escapeHtml(report.subtitle)}</p>
 
     <div class="two-col">
-      ${report.editorialPresentation
+      ${presentationText
         .split(/\n\n+/)
         .map((para, idx) => `<p${idx === 0 ? ' class="dropcap"' : ""}>${escapeHtml(para)}</p>`)
         .join("")}
       <p>${escapeHtml(contextText)}</p>
     </div>
 
-    <div class="pull-quote">
-      “Structural advantage no longer belongs to the largest hierarchy; it accrues to the institution that resolves coordination latency without surrendering fiduciary accountability.”
-    </div>
+    <div class="pull-quote">“${escapeHtml(pullQuote)}”</div>
 
     <div class="pillars-3 sans">
-      ${report.keyTakeaways
+      ${takeawaysList
         .slice(0, 3)
         .map(
           (k, idx) => `<div class="pillar-card">
             <div class="pillar-num">FINDING 0${idx + 1}</div>
-            <div class="pillar-head">Key Structural Takeaway</div>
-            <div style="font-size:8pt;line-height:1.4;color:#354350;">${escapeHtml(k)}</div>
+            <div class="pillar-head">Key Structural Insight</div>
+            <div style="font-size:7.8pt;line-height:1.38;color:#354350;">${escapeHtml(k)}</div>
           </div>`
         )
         .join("")}
     </div>
 
     <div class="zoom-box">
-      <div class="zoom-kicker sans">Zoom-In · Core Questions Addressed by This Monograph</div>
-      <ul style="margin:0;font-size:9pt;">
+      <div class="zoom-kicker sans">Zoom-In · Core Strategic Questions Addressed</div>
+      <ul style="margin:0;font-size:8.7pt;">
         ${report.questionsAnswered.map((q) => `<li>${escapeHtml(q)}</li>`).join("")}
       </ul>
     </div>
@@ -688,34 +791,34 @@ export function renderReportPdfHtml(
   <!-- PAGE 3: STRUCTURAL EXHIBIT 1 & RRI 5-STAGE FRAMEWORK -->
   <section class="section page-break">
     <div class="section-num sans">02 · Structural Exhibits &amp; Analytical Method</div>
-    <h2 class="action-title">Guarded Agentic Architectures Cut Coordination Latency Without Diluting Control</h2>
+    <h2 class="action-title">${escapeHtml(page3ActionTitle)}</h2>
 
     <div class="exhibit-card">
       <div class="exhibit-header sans">
-        <div class="exhibit-id">Exhibit 1 · Operating Model Architecture</div>
-        <div class="exhibit-title">Decision Autonomy vs. Governance Auditability Across Organizational Forms</div>
+        <div class="exhibit-id">Exhibit 1 · Analytical Topology</div>
+        <div class="exhibit-title">${escapeHtml(exhibit1Title)}</div>
       </div>
       <svg width="100%" height="190" viewBox="0 0 600 190" xmlns="http://www.w3.org/2000/svg">
         <rect x="65" y="16" width="490" height="136" fill="#FCFBF8" stroke="#D4CEC2"/>
         <line x1="310" y1="16" x2="310" y2="152" stroke="#B8B0A2" stroke-dasharray="4 3"/>
         <line x1="65" y1="84" x2="555" y2="84" stroke="#B8B0A2" stroke-dasharray="4 3"/>
-        <text x="76" y="30" font-family="Inter,Arial,sans-serif" font-size="8" fill="#657B8D">HIGH AUDITABILITY / LOW AUTONOMY</text>
-        <text x="322" y="30" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="bold" fill="#9E1B1B">TARGET ZONE: GUARDED AUTONOMY</text>
-        <text x="76" y="143" font-family="Inter,Arial,sans-serif" font-size="8" fill="#657B8D">BUREAUCRATIC DRIFT RISK</text>
-        <text x="322" y="143" font-family="Inter,Arial,sans-serif" font-size="8" fill="#657B8D">UNBOUNDED EXPERIMENTATION RISK</text>
+        <text x="76" y="30" font-family="Inter,Arial,sans-serif" font-size="7.8" fill="#657B8D">${escapeHtml(exhibit1QuadTopLeft)}</text>
+        <text x="322" y="30" font-family="Inter,Arial,sans-serif" font-size="7.8" font-weight="bold" fill="#9E1B1B">${escapeHtml(exhibit1QuadTopRight)}</text>
+        <text x="76" y="143" font-family="Inter,Arial,sans-serif" font-size="7.8" fill="#657B8D">LOW LEVERAGE / DRIFT ZONE</text>
+        <text x="322" y="143" font-family="Inter,Arial,sans-serif" font-size="7.8" fill="#657B8D">UNBOUNDED EXPOSURE ZONE</text>
         <path d="M150 56 Q 270 102 365 76 T 490 48" stroke="#9E1B1B" stroke-width="1.4" stroke-dasharray="3 2" fill="none"/>
         <circle cx="150" cy="56" r="9" fill="#657B8D"/>
-        <text x="150" y="42" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600" fill="#14253A">Classical Pyramid</text>
+        <text x="150" y="42" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.8" font-weight="600" fill="#14253A">${escapeHtml(exhibit1Nodes[0])}</text>
         <circle cx="240" cy="116" r="9" fill="#475868"/>
-        <text x="180" y="120" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" fill="#354350">Ad-Hoc Silos</text>
+        <text x="180" y="120" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.8" fill="#354350">${escapeHtml(exhibit1Nodes[1])}</text>
         <circle cx="365" cy="74" r="10" fill="#14253A"/>
-        <text x="365" y="96" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="600" fill="#14253A">Modular Streams</text>
+        <text x="365" y="96" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.8" font-weight="600" fill="#14253A">${escapeHtml(exhibit1Nodes[2])}</text>
         <circle cx="490" cy="48" r="11" fill="#9E1B1B"/>
-        <text x="488" y="69" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="bold" fill="#9E1B1B">Guarded AI-Native Pod</text>
-        <text x="310" y="174" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="bold" fill="#14253A">Operational Decision Velocity &amp; Bounded Delegation →</text>
-        <text x="20" y="84" text-anchor="middle" transform="rotate(-90 20 84)" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="bold" fill="#14253A">Governance Control →</text>
+        <text x="488" y="69" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.8" font-weight="bold" fill="#9E1B1B">${escapeHtml(exhibit1Nodes[3])}</text>
+        <text x="310" y="174" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8.8" font-weight="bold" fill="#14253A">${escapeHtml(exhibit1XAxis)}</text>
+        <text x="20" y="84" text-anchor="middle" transform="rotate(-90 20 84)" font-family="Inter,Arial,sans-serif" font-size="8.8" font-weight="bold" fill="#14253A">${escapeHtml(exhibit1YAxis)}</text>
       </svg>
-      <div class="exhibit-source sans">Source: Rahmani-Roudès Insights Conceptual Structural Framework (non-empirical conceptual synthesis).</div>
+      <div class="exhibit-source sans">Source: Rahmani-Roudès Insights Conceptual Structural Framework (${escapeHtml(report.title)}).</div>
     </div>
 
     <h3>RRI Five-Stage Analytical Methodology</h3>
@@ -724,21 +827,29 @@ export function renderReportPdfHtml(
         (stage) => `<div class="framework-box">
           <div class="framework-step">${stage.code} · ${stage.step}</div>
           <div class="framework-verb">${stage.verb}</div>
-          <div style="font-size:7.4pt;line-height:1.35;color:#30343B;">${escapeHtml(stage.description)}</div>
+          <div style="font-size:7.3pt;line-height:1.34;color:#30343B;">${escapeHtml(stage.description)}</div>
         </div>`
       ).join("")}
     </div>
 
-    <h3>Executive Table of Contents</h3>
+    <h3>Monograph Table of Contents</h3>
     <div class="sans">
-      <div class="toc-row"><span>01. Executive Synthesis &amp; Core Questions</span><span>Page 2</span></div>
-      <div class="toc-row"><span>02. Exhibit 1 &amp; Five-Stage Methodology (Scan to Translate)</span><span>Page 3</span></div>
-      <div class="toc-row"><span>03. Exhibit 2 · Comparative Operating-Model Matrix</span><span>Page 4</span></div>
+      <div class="toc-row"><span>01–02. Executive Synthesis, Exhibit 1 Topology &amp; RRI Methodology</span><span>Pages 2–3</span></div>
+      <div class="toc-row"><span>03. Comparative Benchmark Matrix (Exhibit 2) &amp; Key Insights</span><span>Page 4</span></div>
       ${
         isSample
-          ? `<div class="toc-row" style="color:#657B8D;"><span>04–11. Full Scenarios, Horizon Bifurcation Exhibit &amp; Governance Action Roadmap</span><span>Full Edition (€${report.priceEur})</span></div>`
-          : `<div class="toc-row"><span>04. Strategic Implications &amp; Exhibit 3 Horizon Trajectories</span><span>Page 5</span></div>
-             <div class="toc-row"><span>05. Executive Action Plan, Scope Notice &amp; References</span><span>Page 6</span></div>`
+          ? `<div class="toc-row" style="color:#657B8D;"><span>04. Macro Inflection Forces &amp; Causal Telemetry (Scan) · Full Edition</span><span>Pages 5–8</span></div>
+             <div class="toc-row" style="color:#657B8D;"><span>05. Core Strategic Questions Deconstructed (Analyze) · Full Edition</span><span>Pages 9–20</span></div>
+             <div class="toc-row" style="color:#657B8D;"><span>06–07. Operating Topologies, Unit Economics &amp; Maturity · Full Edition</span><span>Pages 21–39</span></div>
+             <div class="toc-row" style="color:#657B8D;"><span>08–09. Foresight Scenarios, C-Suite Playbooks &amp; RACI · Full Edition</span><span>Pages 40–71</span></div>
+             <div class="toc-row" style="color:#657B8D;"><span>10–11. Board Scorecards, Field Templates, Lexicon &amp; Scope · Full Edition</span><span>Pages 72–80</span></div>`
+          : `<div class="toc-row"><span>04. Macro Inflection Forces, Causal Chain &amp; Leading Telemetry (Scan)</span><span>Pages 5–8</span></div>
+             <div class="toc-row"><span>05. Core Strategic Questions &amp; Trade-Off Safeguards (Analyze)</span><span>Pages 9–20</span></div>
+             <div class="toc-row"><span>06. Operating Topologies, SLA Treaties &amp; Overhead Curves (Decode)</span><span>Pages 21–27</span></div>
+             <div class="toc-row"><span>07. Unit Economics, Friction Bridge &amp; Five-Stage Maturity Ladder</span><span>Pages 28–39</span></div>
+             <div class="toc-row"><span>08. 60-Month Scenario Stress Tests, Pre-Mortems &amp; Exit Triggers</span><span>Pages 40–49</span></div>
+             <div class="toc-row"><span>09. C-Suite Role Playbooks, Transition Waves &amp; RACI Constitution</span><span>Pages 50–71</span></div>
+             <div class="toc-row"><span>10–11. Board Diagnostic Scorecard, Templates, Lexicon &amp; Provenance</span><span>Pages 72–80</span></div>`
       }
     </div>
   </section>
@@ -746,70 +857,55 @@ export function renderReportPdfHtml(
   <!-- PAGE 4: COMPARATIVE MATRIX & ZOOM-IN -->
   <section class="section page-break">
     <div class="section-num sans">03 · Comparative Structural Intelligence</div>
-    <h2 class="action-title">Three Competing Operating Topologies Exhibit Divergent Scaling Economics</h2>
+    <h2 class="action-title">${escapeHtml(page4ActionTitle)}</h2>
     <p>${escapeHtml(modelsText)}</p>
 
     <div class="exhibit-card">
       <div class="exhibit-header sans">
         <div class="exhibit-id">Exhibit 2 · Comparative Benchmark</div>
-        <div class="exhibit-title">Structural Trade-Offs Across Legacy, Modular, and Guarded AI-Native Enterprises</div>
+        <div class="exhibit-title">${escapeHtml(exhibit2Title)}</div>
       </div>
       <table class="sans">
         <thead>
           <tr>
             <th>Structural Dimension</th>
-            <th>Classical Hierarchy</th>
-            <th>Modular Value Streams</th>
-            <th>Guarded AI-Native Model</th>
+            <th>${escapeHtml(comparisonCols[0])}</th>
+            <th>${escapeHtml(comparisonCols[1])}</th>
+            <th>${escapeHtml(comparisonCols[2])}</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td><strong>Primary Coordination Unit</strong></td>
-            <td>Functional department</td>
-            <td>Cross-functional product squad</td>
-            <td>Human-supervised agentic pod</td>
-          </tr>
-          <tr>
-            <td><strong>Decision Latency</strong></td>
-            <td>High (multi-tier approval chains)</td>
-            <td>Moderate (quarterly OKR cadences)</td>
-            <td>Low (policy-gated execution loops)</td>
-          </tr>
-          <tr>
-            <td><strong>Capital Reallocation</strong></td>
-            <td>Annual static budget cycles</td>
-            <td>Semi-annual portfolio reviews</td>
-            <td>Continuous telemetry-triggered shifts</td>
-          </tr>
-          <tr>
-            <td><strong>Accountability Mechanism</strong></td>
-            <td>Supervisory span-of-control</td>
-            <td>Outcome ownership &amp; SLAs</td>
-            <td>Deterministic guardrails &amp; audit logs</td>
-          </tr>
-          <tr>
-            <td><strong>Primary Failure Mode</strong></td>
-            <td>Operating-model entropy &amp; slowness</td>
-            <td>Duplicate tooling &amp; alignment drift</td>
-            <td>Silent error cascades without gates</td>
-          </tr>
+          ${comparisonRows
+            .map(
+              (r) => `<tr>
+                <td><strong>${escapeHtml(r.dimension)}</strong></td>
+                <td>${escapeHtml(r.col1)}</td>
+                <td>${escapeHtml(r.col2)}</td>
+                <td>${escapeHtml(r.col3)}</td>
+              </tr>`
+            )
+            .join("")}
         </tbody>
       </table>
-      <div class="exhibit-source sans">Source: Rahmani-Roudès Insights structural comparative synthesis.</div>
+      <div class="exhibit-source sans">Source: Rahmani-Roudès Insights analytical comparison (${escapeHtml(report.title)}).</div>
     </div>
 
     ${
       isSample
         ? `<div class="zoom-box">
-            <div class="zoom-kicker sans">Topics Monitored in Full Monograph (${report.pageCount || 40} Pages Target)</div>
-            <p style="margin:0 0 6pt 0;font-size:9pt;">${report.topics.map(escapeHtml).join(" · ")}</p>
+            <div class="zoom-kicker sans">Topics Examined in Full Edition</div>
+            <p style="margin:0;font-size:8.8pt;">${report.topics.map(escapeHtml).join(" · ")}</p>
           </div>
-          <div class="callout" style="margin-top:14pt;">
+          <div class="callout" style="margin-top:12pt;">
             <div class="callout-title sans">End of Free Executive Excerpt</div>
-            <p style="margin:0;font-size:9pt;">
-              Unlock the full monograph of <strong>${escapeHtml(report.title)}</strong> (€${report.priceEur} single license or annual Individual / Corporate / Executive membership) to access Horizon Scenario Trajectories (Exhibit 3), Executive Action Roadmap Tables, and complete Source Filings.
+            <p style="margin:0;font-size:8.8pt;">
+              Unlock the complete 80-page commercial monograph of <strong>${escapeHtml(report.title)}</strong> (€${report.priceEur} single license or annual membership) to access Causal Telemetry (Exhibit 3), Strategic Question Deep-Dives, Control-Plane Blueprints (Exhibit 6), Overhead Cost Curves (Exhibit 7), Maturity Rubrics, 60-Month Foresight Scenarios (Exhibit 10), C-Suite Playbooks, and Board Workbooks.
             </p>
+          </div>`
+        : takeawaysList[3]
+        ? `<div class="zoom-box">
+            <div class="zoom-kicker sans">Zoom-In · Additional Structural Insight</div>
+            <p style="margin:0;font-size:9pt;">${escapeHtml(takeawaysList[3])}</p>
           </div>`
         : ``
     }
@@ -817,85 +913,27 @@ export function renderReportPdfHtml(
 
   ${
     !isSample
-      ? `
-  <!-- PAGE 5: HORIZON SCENARIOS EXHIBIT 3 & IMPLICATIONS -->
-  <section class="section page-break">
-    <div class="section-num sans">04 · Strategic Foresight &amp; Horizon Trajectories</div>
-    <h2 class="action-title">A 24-to-60-Month Bifurcation Separates Polycentric Leaders from Incumbent Laggards</h2>
-    <p>${escapeHtml(implicationsText)}</p>
-
-    <div class="exhibit-card">
-      <div class="exhibit-header sans">
-        <div class="exhibit-id">Exhibit 3 · Foresight Scenario Horizon</div>
-        <div class="exhibit-title">Structural Execution Velocity Trajectory Over 60 Months Under Tightening Governance</div>
-      </div>
-      <svg width="100%" height="165" viewBox="0 0 600 165" xmlns="http://www.w3.org/2000/svg">
-        <rect x="60" y="14" width="500" height="118" fill="#FCFBF8" stroke="#D4CEC2"/>
-        <line x1="226" y1="14" x2="226" y2="132" stroke="#DCD6CA" stroke-dasharray="3 3"/>
-        <line x1="393" y1="14" x2="393" y2="132" stroke="#DCD6CA" stroke-dasharray="3 3"/>
-        <path d="M70 112 Q 220 96, 540 28" stroke="#9E1B1B" stroke-width="2.2" fill="none"/>
-        <path d="M70 112 Q 240 94, 540 66" stroke="#14253A" stroke-width="1.8" fill="none"/>
-        <path d="M70 112 Q 260 110, 540 106" stroke="#657B8D" stroke-width="1.4" stroke-dasharray="4 3" fill="none"/>
-        <text x="415" y="25" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="bold" fill="#9E1B1B">Guarded Agentic Compounding</text>
-        <text x="425" y="61" font-family="Inter,Arial,sans-serif" font-size="8.5" font-weight="600" fill="#14253A">Modular Re-Architecture</text>
-        <text x="435" y="100" font-family="Inter,Arial,sans-serif" font-size="8.5" fill="#657B8D">Classical Extrapolation</text>
-        <text x="140" y="148" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="bold" fill="#475868">0–12m · Foundation</text>
-        <text x="310" y="148" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="bold" fill="#475868">12–36m · Scale</text>
-        <text x="476" y="148" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="8" font-weight="bold" fill="#9E1B1B">36–60m · Advantage</text>
-      </svg>
-      <div class="exhibit-source sans">Source: Rahmani-Roudès Insights multi-horizon scenario stress test.</div>
-    </div>
-
-    <div class="zoom-box">
-      <div class="zoom-kicker sans">Zoom-In · Multi-Horizon Foresight Assessment</div>
-      <p style="margin:0;font-size:9.2pt;">${escapeHtml(scenariosText)}</p>
-    </div>
-  </section>
-
-  <!-- PAGE 6: GOVERNANCE ACTION ROADMAP & REFERENCES -->
-  <section class="section page-break">
-    <div class="section-num sans">05 · Board &amp; C-Suite Action Agenda</div>
-    <h2 class="action-title">Immediate Sequencing Anchors Accountability Before Scaling Autonomous Execution</h2>
-
-    <div class="exhibit-card">
-      <div class="exhibit-header sans">
-        <div class="exhibit-id">Exhibit 4 · Action Sequencing</div>
-        <div class="exhibit-title">Executive Governance Mandates &amp; Control Gates</div>
-      </div>
-      <table class="sans">
-        <thead>
-          <tr>
-            <th>Priority Recommendation</th>
-            <th>Executive Owner</th>
-            <th>Target Horizon</th>
-            <th>Verification Gate</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${recommendations
-            .map(
-              (rec, i) => `<tr>
-                <td>${escapeHtml(rec)}</td>
-                <td>${i === 0 ? "CEO / CSO" : i === 1 ? "COO / CFO" : "CRO / CTO"}</td>
-                <td>${i === 0 ? "0–90 Days" : i === 1 ? "3–9 Months" : "6–18 Months"}</td>
-                <td>${i === 0 ? "Decision-rights charter signed" : i === 1 ? "Value-stream budget shift" : "Audit telemetry pass rate"}</td>
-              </tr>`
-            )
-            .join("")}
-        </tbody>
-      </table>
-    </div>
-
-    <h3>Corporate Case Study Scope &amp; Citations</h3>
-    <p style="font-size:9.2pt;">Primary institutional filings, regulatory citations, and verified peer-reviewed corporate case annexes are incorporated prior to finalized commercial release. Template editions exclude fabricated enterprise metrics or unverified case statistics.</p>
-
-    <div class="callout">
-      <div class="callout-title sans">Publication Attribution</div>
-      <p style="margin:0;font-size:8.8pt;">
-        Published by <strong>Jérôme M. Rahmani-Roudès</strong> · Rahmani-Roudès Insights (Independent Strategic Research &amp; Organizational Intelligence). Intended strictly for licensed institutional and executive governance use.
-      </p>
-    </div>
-  </section>`
+      ? renderFullMonographChapters(report, collection, {
+          collectionTitle,
+          accentColor,
+          contextText,
+          modelsText,
+          implicationsText,
+          scenariosText,
+          recommendations,
+          exhibit1Nodes,
+          exhibit2Title,
+          comparisonCols,
+          comparisonRows,
+          page5ActionTitle,
+          exhibit3Title,
+          exhibit3Lines,
+          page6ActionTitle,
+          recOwners,
+          recHorizons,
+          recGates,
+          takeaways: takeawaysList,
+        })
       : ""
   }
 </body>
