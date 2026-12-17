@@ -15,7 +15,7 @@ export async function generateMetadata({
   const col = getCollectionBySlug(slug);
   if (!col) return { title: "Collection Not Found" };
   return {
-    title: `${col.title} — Collection ${col.code}`,
+    title: `${col.title} · Collection ${col.code}`,
     description: col.summary,
   };
 }

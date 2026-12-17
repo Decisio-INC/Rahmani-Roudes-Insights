@@ -74,7 +74,7 @@ export default async function ReportDetailPage({
               </span>
               {report.isDemo && (
                 <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 bg-[#EAE5DA] text-[#14253A] border border-[#14253A]">
-                  {report.hasFreeSample ? "Demo Template Preview" : "In Preparation — Demo Entry"}
+                  {report.hasFreeSample ? "Demo Template Preview" : "In Preparation · Demo Entry"}
                 </span>
               )}
               {report.isExecutiveOnly && (
@@ -101,45 +101,97 @@ export default async function ReportDetailPage({
             </div>
           )}
 
-          <section className="space-y-3">
+          <section className="space-y-4">
             <h2 className="font-serif-rri text-2xl font-bold text-[#14253A] border-b border-[#DCD6CA] pb-2">
-              Editorial Presentation
+              Executive Brief &amp; Editorial Presentation
             </h2>
-            <p className="text-sm sm:text-base text-[#30343B] leading-relaxed">
+            <div className="space-y-4 text-sm sm:text-base text-[#30343B] leading-[1.72] whitespace-pre-line">
               {report.editorialPresentation}
-            </p>
+            </div>
           </section>
 
-          <section className="space-y-3">
+          <section className="space-y-4">
             <h2 className="font-serif-rri text-2xl font-bold text-[#14253A] border-b border-[#DCD6CA] pb-2">
               Strategic Questions Addressed
             </h2>
-            <ul className="space-y-2.5 text-sm sm:text-base text-[#30343B]">
-              {report.questionsAnswered.map((q) => (
+            <ul className="space-y-3 text-sm sm:text-base text-[#30343B]">
+              {report.questionsAnswered.map((q, idx) => (
                 <li key={q} className="flex items-start gap-3">
-                  <span className="font-serif-rri font-bold text-[#9E1B1B]" aria-hidden="true">
-                    —
+                  <span
+                    className="font-sans text-xs font-bold text-[#9E1B1B] mt-1 shrink-0"
+                    aria-hidden="true"
+                  >
+                    0{idx + 1}
                   </span>
-                  <span>{q}</span>
+                  <span className="leading-relaxed">{q}</span>
                 </li>
               ))}
             </ul>
           </section>
 
-          <section className="space-y-3">
+          <section className="space-y-4">
             <h2 className="font-serif-rri text-2xl font-bold text-[#14253A] border-b border-[#DCD6CA] pb-2">
-              Scope &amp; Key Framing Takeaways
+              Key Structural Insights &amp; Decision Frameworks
             </h2>
-            <ul className="space-y-2.5 text-sm sm:text-base text-[#30343B]">
+            <ul className="space-y-3 text-sm sm:text-base text-[#30343B]">
               {report.keyTakeaways.map((item) => (
                 <li key={item} className="flex items-start gap-3">
-                  <span className="font-bold text-[#14253A]" aria-hidden="true">
+                  <span className="font-bold text-[#14253A] shrink-0" aria-hidden="true">
                     ✓
                   </span>
-                  <span>{item}</span>
+                  <span className="leading-relaxed">{item}</span>
                 </li>
               ))}
             </ul>
+          </section>
+
+          <section className="border border-[#DCD6CA] bg-[#FCFBF8] p-6 space-y-4">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9E1B1B]">
+                Monograph Architecture
+              </p>
+              <h2 className="font-serif-rri text-xl font-bold text-[#14253A] mt-1">
+                What This Edition Delivers ({report.pageCount ? `${report.pageCount} Pages Target` : "25–50 pp."})
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-[#30343B] leading-relaxed">
+              <div className="border-t border-[#DCD6CA] pt-3">
+                <p className="font-bold uppercase tracking-wider text-[#14253A] mb-1">
+                  01 · SCQA Pyramid Synthesis &amp; Core Brief
+                </p>
+                <p>
+                  Two-column executive brief framing Situation, Complication, and Strategic
+                  Resolution so leadership aligns in minutes before deep-diving.
+                </p>
+              </div>
+              <div className="border-t border-[#DCD6CA] pt-3">
+                <p className="font-bold uppercase tracking-wider text-[#14253A] mb-1">
+                  02 · Exhibit 1: Operating-Model Matrix
+                </p>
+                <p>
+                  Visual trade-off plot mapping operational decision velocity against fiduciary
+                  auditability across classical, modular, and guarded AI-native models.
+                </p>
+              </div>
+              <div className="border-t border-[#DCD6CA] pt-3">
+                <p className="font-bold uppercase tracking-wider text-[#14253A] mb-1">
+                  03 · Exhibit 2 &amp; 3: Benchmarks &amp; 60m Trajectories
+                </p>
+                <p>
+                  Comparative dimension table alongside 0–60 month strategic inflection scenarios to
+                  stress-test organizational resilience early.
+                </p>
+              </div>
+              <div className="border-t border-[#DCD6CA] pt-3">
+                <p className="font-bold uppercase tracking-wider text-[#14253A] mb-1">
+                  04 · Exhibit 4: Executive Governance Sequencing
+                </p>
+                <p>
+                  Actionable board &amp; C-suite decision-rights gates, ownership assignments, and
+                  concrete capital-reallocation priorities.
+                </p>
+              </div>
+            </div>
           </section>
         </div>
 

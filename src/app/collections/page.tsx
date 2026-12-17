@@ -16,16 +16,27 @@ export default function CollectionsPage() {
 
   return (
     <div className="rri-wrap py-12">
-      <div className="max-w-3xl mb-12">
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9E1B1B]">
-          Editorial Taxonomy
-        </p>
-        <h1 className="font-serif-rri text-3xl sm:text-4xl font-bold text-[#14253A] mt-2">
+      <div className="max-w-4xl mb-12">
+        <div className="flex items-center gap-3 mb-3">
+          <span className="inline-block w-8 h-[2px] bg-[#9E1B1B]" aria-hidden="true" />
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9E1B1B]">
+            Editorial Taxonomy
+          </p>
+        </div>
+        <h1 className="font-serif-rri text-3xl sm:text-4xl font-bold text-[#14253A]">
           Six Strategic Research Collections
         </h1>
-        <p className="text-base text-[#30343B] mt-3 leading-relaxed">
-          Every publication belongs to one of six enduring research pillars designed to decode how
-          modern institutions structure authority, intelligence, and strategic adaptation.
+        <p className="font-editorial-body text-lg text-[#14253A] mt-4 leading-relaxed">
+          Every publication in Rahmani-Roudès Insights is anchored within one of six enduring
+          research pillars engineered to decode how complex enterprises design authority, deploy
+          autonomous intelligence, and preserve institutional adaptability.
+        </p>
+        <p className="text-sm sm:text-base text-[#30343B] mt-3 leading-relaxed">
+          Rather than reacting to fragmented news cycles or vendor marketing narratives, our
+          taxonomy isolates the foundational structural forces reshaping global organizations over
+          24-to-60-month horizons: operating-model topology, bounded human-AI execution loops,
+          distributed executive judgment, weak-signal foresight, enterprise transformation
+          sequencing, and cross-company organizational benchmarks.
         </p>
       </div>
 
@@ -35,13 +46,15 @@ export default function CollectionsPage() {
           return (
             <article
               key={col.slug}
-              className="border border-[#DCD6CA] bg-white flex flex-col justify-between"
+              className="border border-[#DCD6CA] bg-white flex flex-col justify-between rri-editorial-card"
               style={{ borderTopWidth: "6px", borderTopColor: col.colorHex }}
             >
               <div className="p-6 sm:p-7">
                 <div className="flex items-center justify-between text-xs uppercase tracking-[0.14em] text-[#657B8D] font-semibold">
                   <span>Collection {col.code}</span>
-                  <span>{colReports.length} cataloged {colReports.length === 1 ? "report" : "reports"}</span>
+                  <span>
+                    {colReports.length} cataloged {colReports.length === 1 ? "monograph" : "monographs"}
+                  </span>
                 </div>
 
                 <h2 className="font-serif-rri text-2xl font-bold text-[#14253A] mt-2">
