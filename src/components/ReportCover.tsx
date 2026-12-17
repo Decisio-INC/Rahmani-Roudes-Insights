@@ -265,8 +265,10 @@ export function ReportCover({ report, collection, size = "card" }: ReportCoverPr
     >
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute right-4 bottom-8 opacity-90 ${
-          isHero ? "w-52 h-36" : "w-36 h-24"
+        className={`pointer-events-none absolute right-3 bottom-7 sm:right-4 sm:bottom-8 ${
+          isHero
+            ? "w-36 h-24 opacity-45 sm:w-52 sm:h-36 sm:opacity-90"
+            : "w-24 h-16 opacity-40 sm:w-36 sm:h-24 sm:opacity-90"
         }`}
       >
         <ArchitecturalIllustration color={accent} slug={report.collectionSlug} />

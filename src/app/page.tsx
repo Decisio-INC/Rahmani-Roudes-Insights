@@ -165,7 +165,7 @@ export default function HomePage() {
               Essential Monographs for Strategy &amp; Transformation Leaders
             </h2>
           </div>
-          <Link href="/library" className="text-sm font-semibold text-[#14253A] underline hover:text-[#9E1B1B]">
+          <Link href="/library" className="inline-flex items-center min-h-[44px] md:min-h-0 text-sm font-semibold text-[#14253A] underline hover:text-[#9E1B1B]">
             Explore full library ({reports.length} studies) →
           </Link>
         </div>
@@ -197,7 +197,7 @@ export default function HomePage() {
                     €{report.priceEur}{" "}
                     <span className="font-normal text-[#657B8D]">· Free PDF sample</span>
                   </span>
-                  <Link href={`/reports/${report.slug}`} className="font-semibold text-[#9E1B1B] hover:underline">
+                  <Link href={`/reports/${report.slug}`} className="inline-flex items-center min-h-[44px] md:min-h-0 font-semibold text-[#9E1B1B] hover:underline">
                     Read brief →
                   </Link>
                 </div>
@@ -338,7 +338,7 @@ export default function HomePage() {
               Six Strategic Research Collections
             </h2>
           </div>
-          <Link href="/collections" className="text-sm font-semibold text-[#14253A] underline hover:text-[#9E1B1B]">
+          <Link href="/collections" className="inline-flex items-center min-h-[44px] md:min-h-0 text-sm font-semibold text-[#14253A] underline hover:text-[#9E1B1B]">
             Explore collections →
           </Link>
         </div>

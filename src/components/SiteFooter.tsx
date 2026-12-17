@@ -28,12 +28,12 @@ export function SiteFooter() {
           <h2 className="text-xs font-sans font-bold uppercase tracking-[0.14em] text-[#475868] mb-4">
             Research Collections
           </h2>
-          <ul className="space-y-2.5 text-sm">
+          <ul className="space-y-0.5 md:space-y-2.5 text-sm">
             {INITIAL_COLLECTIONS.map((col) => (
               <li key={col.slug}>
                 <Link
                   href={`/collections/${col.slug}`}
-                  className="text-[#354350] hover:text-[#9E1B1B] no-underline"
+                  className="inline-flex items-center min-h-[44px] md:min-h-0 md:inline text-[#354350] hover:text-[#9E1B1B] no-underline"
                 >
                   {col.title}
                 </Link>
@@ -46,29 +46,29 @@ export function SiteFooter() {
           <h2 className="text-xs font-sans font-bold uppercase tracking-[0.14em] text-[#475868] mb-4">
             Platform
           </h2>
-          <ul className="space-y-2.5 text-sm">
+          <ul className="space-y-0.5 md:space-y-2.5 text-sm">
             <li>
-              <Link href="/library" className="text-[#354350] hover:text-[#9E1B1B]">
+              <Link href="/library" className="inline-flex items-center min-h-[44px] md:min-h-0 md:inline text-[#354350] hover:text-[#9E1B1B]">
                 Research Library
               </Link>
             </li>
             <li>
-              <Link href="/membership" className="text-[#354350] hover:text-[#9E1B1B]">
+              <Link href="/membership" className="inline-flex items-center min-h-[44px] md:min-h-0 md:inline text-[#354350] hover:text-[#9E1B1B]">
                 Offers &amp; Pricing
               </Link>
             </li>
             <li>
-              <Link href="/methodology" className="text-[#354350] hover:text-[#9E1B1B]">
+              <Link href="/methodology" className="inline-flex items-center min-h-[44px] md:min-h-0 md:inline text-[#354350] hover:text-[#9E1B1B]">
                 RRI Framework
               </Link>
             </li>
             <li>
-              <Link href="/about" className="text-[#354350] hover:text-[#9E1B1B]">
+              <Link href="/about" className="inline-flex items-center min-h-[44px] md:min-h-0 md:inline text-[#354350] hover:text-[#9E1B1B]">
                 About the Institute
               </Link>
             </li>
             <li>
-              <Link href="/account" className="text-[#354350] hover:text-[#9E1B1B]">
+              <Link href="/account" className="inline-flex items-center min-h-[44px] md:min-h-0 md:inline text-[#354350] hover:text-[#9E1B1B]">
                 Customer Account
               </Link>
             </li>
@@ -79,34 +79,34 @@ export function SiteFooter() {
           <h2 className="text-xs font-sans font-bold uppercase tracking-[0.14em] text-[#475868] mb-4">
             Legal &amp; Governance
           </h2>
-          <ul className="space-y-2.5 text-sm">
+          <ul className="space-y-0.5 md:space-y-2.5 text-sm">
             <li>
-              <Link href="/legal/terms" className="text-[#354350] hover:text-[#9E1B1B]">
+              <Link href="/legal/terms" className="inline-flex items-center min-h-[44px] md:min-h-0 md:inline text-[#354350] hover:text-[#9E1B1B]">
                 Terms &amp; Conditions
               </Link>
             </li>
             <li>
-              <Link href="/legal/privacy" className="text-[#354350] hover:text-[#9E1B1B]">
+              <Link href="/legal/privacy" className="inline-flex items-center min-h-[44px] md:min-h-0 md:inline text-[#354350] hover:text-[#9E1B1B]">
                 Privacy Policy
               </Link>
             </li>
             <li>
-              <Link href="/legal/cookies" className="text-[#354350] hover:text-[#9E1B1B]">
+              <Link href="/legal/cookies" className="inline-flex items-center min-h-[44px] md:min-h-0 md:inline text-[#354350] hover:text-[#9E1B1B]">
                 Cookie Policy
               </Link>
             </li>
             <li>
-              <Link href="/legal/refund" className="text-[#354350] hover:text-[#9E1B1B]">
+              <Link href="/legal/refund" className="inline-flex items-center min-h-[44px] md:min-h-0 md:inline text-[#354350] hover:text-[#9E1B1B]">
                 Refund Policy
               </Link>
             </li>
             <li>
-              <Link href="/legal/license" className="text-[#354350] hover:text-[#9E1B1B]">
+              <Link href="/legal/license" className="inline-flex items-center min-h-[44px] md:min-h-0 md:inline text-[#354350] hover:text-[#9E1B1B]">
                 License Terms
               </Link>
             </li>
             <li>
-              <Link href="/legal/notice" className="text-[#354350] hover:text-[#9E1B1B]">
+              <Link href="/legal/notice" className="inline-flex items-center min-h-[44px] md:min-h-0 md:inline text-[#354350] hover:text-[#9E1B1B]">
                 Legal Notice
               </Link>
             </li>

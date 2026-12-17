@@ -35,7 +35,7 @@ export function OffersGrid({ offers }: OffersGridProps) {
               type="button"
               onClick={() => setCurrency(code)}
               aria-pressed={currency === code}
-              className={`px-2.5 py-1.5 border text-xs font-semibold cursor-pointer ${
+              className={`min-h-[44px] min-w-[44px] px-3 py-2 md:min-h-0 md:min-w-0 md:px-2.5 md:py-1.5 border text-xs font-semibold cursor-pointer ${
                 currency === code
                   ? "bg-[#14253A] text-white border-[#14253A]"
                   : "bg-white text-[#30343B] border-[#DCD6CA] hover:bg-[#F6F4EE]"

@@ -109,15 +109,15 @@ export function FreeSampleModal({
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#657B8D]">
                 Free Research · Demo Excerpt
               </p>
-              <h1 id={titleId} className="font-serif-rri text-xl font-bold text-[#14253A] mt-1">
+              <h2 id={titleId} className="font-serif-rri text-xl font-bold text-[#14253A] mt-1">
                 {reportTitle}
-              </h1>
+              </h2>
             </div>
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
               aria-label="Close modal"
-              className="w-9 h-9 border border-[#DCD6CA] text-[#30343B] hover:bg-[#F6F4EE] flex items-center justify-center text-sm font-semibold cursor-pointer"
+              className="w-11 h-11 shrink-0 border border-[#DCD6CA] text-[#30343B] hover:bg-[#F6F4EE] flex items-center justify-center text-sm font-semibold cursor-pointer"
             >
               ✕
             </button>

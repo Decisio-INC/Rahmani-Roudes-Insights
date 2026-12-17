@@ -85,7 +85,7 @@ export default function CollectionsPage() {
               <div className="px-6 py-4 bg-[#F6F4EE] border-t border-[#DCD6CA] flex items-center justify-between">
                 <Link
                   href={`/collections/${col.slug}`}
-                  className="text-sm font-semibold text-[#14253A] hover:text-[#9E1B1B]"
+                  className="inline-flex items-center min-h-[44px] md:min-h-0 text-sm font-semibold text-[#14253A] hover:text-[#9E1B1B]"
                 >
                   Open collection dossier →
                 </Link>

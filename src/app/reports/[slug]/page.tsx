@@ -49,14 +49,14 @@ export default async function ReportDetailPage({
 
   return (
     <div className="rri-wrap py-12">
-      <nav aria-label="Breadcrumb" className="text-xs text-[#657B8D] mb-6">
-        <Link href="/library" className="hover:underline">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-[#657B8D] mb-6">
+        <Link href="/library" className="inline-flex items-center min-h-[44px] md:min-h-0 hover:underline">
           Library
         </Link>{" "}
         /{" "}
         {collection && (
           <>
-            <Link href={`/collections/${collection.slug}`} className="hover:underline">
+            <Link href={`/collections/${collection.slug}`} className="inline-flex items-center min-h-[44px] md:min-h-0 hover:underline">
               {collection.title}
             </Link>{" "}
             /{" "}
@@ -258,7 +258,7 @@ export default async function ReportDetailPage({
                 <p className="font-semibold text-[#14253A] mb-1">
                   Need full library access for yourself or your organization?
                 </p>
-                <Link href="/membership" className="text-[#9E1B1B] font-semibold underline">
+                <Link href="/membership" className="inline-flex items-center min-h-[44px] md:min-h-0 text-[#9E1B1B] font-semibold underline">
                   Compare Individual (€299/yr), Corporate (€1,490/yr) &amp; Executive (€3,900/yr) →
                 </Link>
               </div>
